@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shae Limtiaco | GIS Analyst Portfolio</title>
+<meta name="description" content="GIS analyst portfolio: spatial analysis, data pipelines, web maps and site screening projects in Washington State.">
+<style>
+  :root {
+    --ink: #1f2a33;
+    --muted: #5b6770;
+    --line: #dde3e7;
+    --bg: #f6f8f9;
+    --card: #ffffff;
+    --accent: #1f6f5c;
+    --accent-soft: #e3f1ec;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.55;
+  }
+  a { color: var(--accent); }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+
+  header { background: var(--card); border-bottom: 1px solid var(--line); }
+  .hero { padding: 48px 0 36px; }
+  .hero h1 { margin: 0 0 4px; font-size: 2.2rem; letter-spacing: -0.01em; }
+  .role { margin: 0 0 16px; font-size: 1.1rem; color: var(--muted); }
+  .intro { max-width: 720px; margin: 0 0 20px; font-size: 1.05rem; }
+  .links { display: flex; flex-wrap: wrap; gap: 10px; }
+  .links a {
+    text-decoration: none; font-weight: 600; font-size: 0.95rem;
+    padding: 8px 14px; border: 1px solid var(--line); border-radius: 6px; background: var(--card);
+  }
+  .links a.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+  section { padding: 36px 0 8px; }
+  h2 { font-size: 1.35rem; margin: 0 0 6px; }
+  .section-note { margin: 0 0 20px; color: var(--muted); }
+
+  .featured { display: grid; grid-template-columns: 1fr; gap: 22px; }
+  .feature {
+    display: grid; grid-template-columns: 1.2fr 1fr; gap: 0;
+    background: var(--card); border: 1px solid var(--line); border-radius: 10px; overflow: hidden;
+  }
+  .feature img { width: 100%; height: 100%; object-fit: cover; display: block; background: #e9eef1; min-height: 240px; }
+  .feature .body { padding: 22px 24px; }
+
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+    padding: 20px 22px; display: flex; flex-direction: column;
+  }
+  .stat { font-size: 1.9rem; font-weight: 700; color: var(--accent); line-height: 1.1; }
+  .stat-label { font-size: 0.85rem; color: var(--muted); margin-bottom: 12px; }
+  h3 { margin: 0 0 8px; font-size: 1.1rem; }
+  .card p, .feature p { margin: 0 0 12px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 14px; padding: 0; list-style: none; }
+  .tags li { font-size: 0.78rem; background: var(--accent-soft); color: var(--accent); padding: 3px 8px; border-radius: 4px; }
+  .actions { margin-top: auto; display: flex; flex-wrap: wrap; gap: 14px; font-weight: 600; font-size: 0.95rem; }
+
+  .skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .skills div { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; }
+  .skills h3 { font-size: 1rem; }
+  .skills p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+  .experience { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 6px 22px; }
+  .job { display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .job:last-child { border-bottom: 0; }
+  .job strong { display: block; }
+  .job span { color: var(--muted); font-size: 0.95rem; }
+  .job .when { white-space: nowrap; }
+
+  footer { padding: 36px 0 48px; color: var(--muted); font-size: 0.9rem; }
+
+  @media (max-width: 760px) {
+    .feature { grid-template-columns: 1fr; }
+    .grid, .skills { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 1.8rem; }
+    .job { flex-direction: column; gap: 2px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap hero">
+    <h1>Shae Limtiaco</h1>
+    <p class="role">GIS Analyst &middot; Spatial Analysis, Data Quality and Python &middot; Federal Way, WA</p>
+    <p class="intro">I turn messy spatial data into answers people can act on. I've done GIS work on Google Maps, Apple Maps and FEMA's flood mapping program, and managed analytics projects at Amazon Web Services. These projects use public Washington data to show how I work: I check the data before I trust it, and I explain what the results mean.</p>
+    <nav class="links">
+      <a class="primary" href="https://github.com/shaerlimtiaco">GitHub</a>
+      <a href="https://linkedin.com/in/slimtiaco">LinkedIn</a>
+      <a href="https://public.tableau.com/app/profile/shae.limtiaco">Tableau Public</a>
+      <a href="mailto:limtiacoshae@gmail.com">Email me</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section>
+    <h2>Featured projects</h2>
+    <p class="section-note">Start here: two projects that show the full path from raw data to a decision.</p>
+    <div class="featured">
+
+      <article class="feature">
+        <img src="https://raw.githubusercontent.com/shaerlimtiaco/data-center-site-screening/main/dashboard.png" alt="Tableau dashboard of data center site scores in central Washington">
+        <div class="body">
+          <div class="stat">99.6 / 100</div>
+          <div class="stat-label">Top site score, Quincy</div>
+          <h3>Washington Data Center Site Screening</h3>
+          <p>I scored 3,298 areas around Quincy, Wenatchee and Malaga on power, fiber and flood risk, then turned the best into 8 site leads tracked in a Google Sheets pipeline. The model ranked Quincy's existing data center corridor first without being told it was there.</p>
+          <ul class="tags"><li>Python</li><li>OSMnx</li><li>H3</li><li>FCC broadband</li><li>FEMA NFHL</li><li>Tableau</li><li>Google Sheets</li></ul>
+          <div class="actions">
+            <a href="https://public.tableau.com/app/profile/shae.limtiaco/viz/WashingtonDataCenterSiteScreening/Dashboard">Dashboard</a>
+            <a href="https://github.com/shaerlimtiaco/data-center-site-screening">Code and write-up</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="feature">
+        <img src="https://raw.githubusercontent.com/shaerlimtiaco/fish-passage/main/fish_passage_map.png" alt="Map of WSDOT fish passage barriers in King and Pierce counties">
+        <div class="body">
+          <div class="stat">99.4%</div>
+          <div class="stat-label">Agreement with WSDOT's recorded highways</div>
+          <h3>Fish Passage Barriers on State Highways</h3>
+          <p>I ranked 363 salmon-blocking culverts under state highways in King and Pierce counties, located each one on WSDOT's linear referencing system, and joined the court-ordered injunction list. Adding up habitat gain the usual way overcounts it by 54%.</p>
+          <ul class="tags"><li>Python</li><li>GeoPandas</li><li>ArcGIS REST</li><li>Linear referencing</li><li>WSDOT &amp; WDFW data</li></ul>
+          <div class="actions">
+            <a href="https://github.com/shaerlimtiaco/fish-passage">Code and write-up</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section>
+    <h2>More projects</h2>
+    <p class="section-note">All built on Seattle&ndash;Tacoma public data and published with documented code.</p>
+    <div class="grid">
+
+      <article class="card">
+        <div class="stat">Daily</div>
+        <div class="stat-label">Updates itself every morning</div>
+        <h3>Puget Sound Hazards Web Map</h3>
+        <p>An interactive map of flood exposure, recent earthquakes and salmon-blocking culverts for 14 cities from Seattle to Tacoma. The earthquake layer is fed by my automated pipeline.</p>
+        <ul class="tags"><li>Leaflet</li><li>JavaScript</li><li>GeoJSON</li><li>GitHub Pages</li></ul>
+        <div class="actions">
+          <a href="https://shaerlimtiaco.github.io/puget-sound-web-map">Open the map</a>
+          <a href="https://github.com/shaerlimtiaco/puget-sound-web-map">Code</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="stat">817,000+</div>
+        <div class="stat-label">Buildings in a PostGIS database</div>
+        <h3>PostGIS Database &amp; Automated Earthquake Pipeline</h3>
+        <p>A spatial database of buildings, FEMA flood zones and city boundaries, queried with spatial SQL, plus a Python pipeline that loads live USGS earthquake data every day through GitHub Actions. Fife has the region's highest flood exposure at 41% of buildings.</p>
+        <ul class="tags"><li>PostgreSQL</li><li>PostGIS</li><li>SQL</li><li>Python ETL</li><li>GitHub Actions</li></ul>
+        <div class="actions">
+          <a href="https://github.com/shaerlimtiaco/postgis-pipeline">Code and write-up</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="stat">1,421</div>
+        <div class="stat-label">Buildings at flood risk in Renton</div>
+        <h3>South King County Flood Risk Analysis</h3>
+        <p>FEMA flood maps, Census boundaries and 118,000 building footprints across five cities. Kent has the most land in flood zones, and looking only at the 100-year zone misses about a third of Kent's risk behind the levees.</p>
+        <ul class="tags"><li>Python</li><li>GeoPandas</li><li>FEMA NFHL</li><li>Building footprints</li></ul>
+        <div class="actions">
+          <a href="https://github.com/shaerlimtiaco/south-king-flood-risk">Code and write-up</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="stat">336,000+</div>
+        <div class="stat-label">Buildings compared across two sources</div>
+        <h3>OpenStreetMap Building Completeness</h3>
+        <p>I compared OpenStreetMap buildings with Microsoft's footprints across Seattle, Tacoma and Federal Way. Instead of trusting the low scores, I checked them on the map and found port container terminals that one source had mistaken for buildings.</p>
+        <ul class="tags"><li>Python</li><li>OpenStreetMap</li><li>QA/QC</li></ul>
+        <div class="actions">
+          <a href="https://github.com/shaerlimtiaco/osm-completeness">Code and write-up</a>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section>
+    <h2>What I work with</h2>
+    <div class="skills">
+      <div>
+        <h3>GIS</h3>
+        <p>ArcGIS Pro, ArcGIS Online, QGIS, ArcPy, ModelBuilder, PostGIS, linear referencing, Google Earth, OpenStreetMap</p>
+      </div>
+      <div>
+        <h3>Data and code</h3>
+        <p>Python (GeoPandas, pandas, Shapely), SQL, PostgreSQL, JavaScript (Leaflet), Git and GitHub Actions</p>
+      </div>
+      <div>
+        <h3>Reporting</h3>
+        <p>Tableau, Amazon QuickSight, Google Sheets, Google Slides, web maps and executive summaries</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Experience</h2>
+    <div class="experience">
+      <div class="job"><div><strong>GIS Analyst</strong><span>Niyam IT &ndash; FEMA Risk MAP flood program</span></div><span class="when">2023 &ndash; 2024</span></div>
+      <div class="job"><div><strong>Project Manager, Talent Intelligence Research</strong><span>Amazon Web Services</span></div><span class="when">2021 &ndash; 2022</span></div>
+      <div class="job"><div><strong>GIS Specialist</strong><span>Cognizant &ndash; Google Maps</span></div><span class="when">2020 &ndash; 2021</span></div>
+      <div class="job"><div><strong>GIS Technician</strong><span>Apple Maps (via Mindlance)</span></div><span class="when">2020</span></div>
+      <div class="job"><div><strong>GIS Technician Intern</strong><span>Quantum Spatial (now NV5)</span></div><span class="when">2019</span></div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">B.S., Environmental Science and Policy, University of South Florida St. Petersburg &middot; Federal Way, WA &middot; Open to Seattle&ndash;Tacoma and remote roles</div>
+</footer>
+
+</body>
+</html>
