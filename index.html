@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Shae Limtiaco | GIS Analyst Portfolio</title>
-<meta name="description" content="GIS analyst portfolio: spatial analysis, data pipelines, web maps and site screening projects in Washington State.">
+<meta name="description" content="GIS analyst portfolio: EV charging and transportation equity analysis, spatial analysis, data pipelines, web maps and site screening projects in Washington State.">
 <style>
   :root { --ink:#1f2a33; --muted:#5b6770; --line:#dde3e7; --bg:#f6f8f9; --card:#ffffff; --accent:#1f6f5c; --accent-soft:#e3f1ec; }
   * { box-sizing: border-box; }
@@ -56,8 +56,8 @@
 <header>
   <div class="wrap hero">
     <h1>Shae Limtiaco</h1>
-    <p class="role">GIS Analyst &middot; Spatial Analysis, Data Quality and Python &middot; Federal Way, WA</p>
-    <p class="intro">I turn messy spatial data into answers people can act on. I've done GIS work on Google Maps, Apple Maps and FEMA's flood mapping program, and managed analytics projects at Amazon Web Services. These projects use public Washington data to show how I work: I check the data before I trust it, and I explain what the results mean.</p>
+    <p class="role">GIS Analyst &middot; Transportation &amp; Environmental GIS &middot; Spatial Analysis, Data Quality and Python &middot; Federal Way, WA</p>
+    <p class="intro">I turn messy spatial data into answers people can act on. I've done GIS work on Google Maps, Apple Maps and FEMA's flood mapping program, and managed analytics projects at Amazon Web Services. These projects use public Washington data to show how I work: I check the data before I trust it, and I explain what the results mean. My newest work is a connected series on zero-emission transportation, where each project builds on the data and methods of the last.</p>
     <nav class="links">
       <a class="primary" href="https://github.com/shaerlimtiaco">GitHub</a>
       <a href="https://linkedin.com/in/slimtiaco">LinkedIn</a>
@@ -68,8 +68,41 @@
 </header>
 <main class="wrap">
   <section>
+    <h2>Now building: zero-emission transportation in Washington</h2>
+    <p class="section-note">A connected series. The equity analysis reuses the charging stations from the gap analysis, and the next projects will add truck charging, hydrogen and a monthly progress report.</p>
+    <div class="featured">
+      <article class="feature">
+        <img src="https://raw.githubusercontent.com/shaerlimtiaco/wa-ev-equity/main/ev_by_ehd_rank.png" alt="Chart: EVs per 1,000 residents fall from 77 to 18 as environmental health disparities rank rises, while the share of renters rises">
+        <div class="body">
+          <div class="stat">18 vs. 77</div>
+          <div class="stat-label">EVs per 1,000 residents, most vs. least burdened communities</div>
+          <h3>EV Ownership and Environmental Health Disparities</h3>
+          <p>I joined 303,453 registered EVs with the Department of Health's Environmental Health Disparities Map and Census data across 1,770 census tracts. The most burdened communities own EVs at one quarter the rate of the least burdened, yet have more public chargers per person. Poverty, not charger access, has the strongest link.</p>
+          <ul class="tags"><li>Python</li><li>GeoPandas</li><li>Census API</li><li>ArcGIS Online</li><li>ArcGIS StoryMaps</li><li>Environmental justice</li></ul>
+          <div class="actions">
+            <a href="https://arcg.is/y8vjH2">StoryMap</a>
+            <a href="https://github.com/shaerlimtiaco/wa-ev-equity">Code and write-up</a>
+          </div>
+        </div>
+      </article>
+      <article class="feature">
+        <img src="https://raw.githubusercontent.com/shaerlimtiaco/wa-ev-charging-gaps/main/map.png" alt="Map of Washington EV corridors colored by distance to the nearest NEVI-capable fast charger">
+        <div class="body">
+          <div class="stat">32%</div>
+          <div class="stat-label">Of EV corridor miles more than 25 miles from a NEVI-standard charger</div>
+          <h3>EV Fast-Charging Gaps on Washington's Highways</h3>
+          <p>I checked 3,264 public charging stations against federal NEVI standards and measured coverage along Washington's 2,282 miles of EV corridors as one connected road network. I-5 is fully covered; the gaps are on rural US 101, US 2, US 12 and US 97. Mapping my first version showed it nearly doubled the gaps at junctions, so I rebuilt it.</p>
+          <ul class="tags"><li>Python</li><li>NetworkX</li><li>AFDC API</li><li>FHWA corridors</li><li>Network analysis</li></ul>
+          <div class="actions">
+            <a href="https://github.com/shaerlimtiaco/wa-ev-charging-gaps">Code and write-up</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+  <section>
     <h2>Featured projects</h2>
-    <p class="section-note">Start here: two projects that show the full path from raw data to a decision.</p>
+    <p class="section-note">Two projects that show the full path from raw data to a decision.</p>
     <div class="featured">
       <article class="feature">
         <img src="https://raw.githubusercontent.com/shaerlimtiaco/data-center-site-screening/main/dashboard.png" alt="Tableau dashboard of data center site scores in central Washington">
@@ -94,7 +127,9 @@
           <p>I ranked 363 salmon-blocking culverts under state highways in King and Pierce counties, located each one on WSDOT's linear referencing system, and joined the court-ordered injunction list. Adding up habitat gain the usual way overcounts it by 54%.</p>
           <ul class="tags"><li>Python</li><li>GeoPandas</li><li>ArcGIS REST</li><li>Linear referencing</li><li>WSDOT &amp; WDFW data</li><li>ArcGIS Pro</li><li>ArcGIS Online</li></ul>
           <div class="actions">
-            <a href="https://www.arcgis.com/apps/dashboards/105ff450d7454e05908d9d14a31361b2">ArcGIS dashboard</a> <a href="https://github.com/shaerlimtiaco/fish-passage">Code and write-up</a>
+            <a href="https://www.arcgis.com/apps/dashboards/105ff450d7454e05908d9d14a31361b2">ArcGIS dashboard</a>
+            <a href="https://storymaps.arcgis.com/stories/2feb9e1e20d84153825c8d5910063e41">StoryMap</a>
+            <a href="https://github.com/shaerlimtiaco/fish-passage">Code and write-up</a>
           </div>
         </div>
       </article>
@@ -150,8 +185,8 @@
   <section>
     <h2>What I work with</h2>
     <div class="skills">
-      <div><h3>GIS</h3><p>ArcGIS Pro, ArcGIS Online, QGIS, ArcPy, ModelBuilder, PostGIS, linear referencing, Google Earth, OpenStreetMap</p></div>
-      <div><h3>Data and code</h3><p>Python (GeoPandas, pandas, Shapely), SQL, PostgreSQL, JavaScript (Leaflet), Git and GitHub Actions</p></div>
+      <div><h3>GIS</h3><p>ArcGIS Pro, ArcGIS Online, ArcGIS Dashboards, ArcGIS StoryMaps, QGIS, ArcPy, ModelBuilder, PostGIS, linear referencing, network analysis, Google Earth, OpenStreetMap</p></div>
+      <div><h3>Data and code</h3><p>Python (GeoPandas, pandas, Shapely, NetworkX), SQL, PostgreSQL, ArcGIS REST services, Census API, JavaScript (Leaflet), Git and GitHub Actions</p></div>
       <div><h3>Reporting</h3><p>Tableau, Amazon QuickSight, Google Sheets, Google Slides, web maps and executive summaries</p></div>
     </div>
   </section>
