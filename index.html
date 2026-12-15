@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Shae Limtiaco | GIS Analyst Portfolio</title>
-<meta name="description" content="GIS analyst portfolio: EV charging and transportation equity analysis, spatial analysis, data pipelines, web maps and site screening projects in Washington State.">
+<meta name="description" content="GIS analyst portfolio: EV charging and transportation equity analysis, linear referencing, bathymetry, spatial analysis, data pipelines, web maps and site screening projects in Washington State.">
 <style>
   :root { --ink:#1f2a33; --muted:#5b6770; --line:#dde3e7; --bg:#f6f8f9; --card:#ffffff; --accent:#1f6f5c; --accent-soft:#e3f1ec; }
   * { box-sizing: border-box; }
@@ -140,6 +140,26 @@
     <p class="section-note">All built on Seattle&ndash;Tacoma public data and published with documented code.</p>
     <div class="grid">
       <article class="card">
+        <div class="stat">351 of 360</div>
+        <div class="stat-label">Fish passage barriers placed on WSDOT mileposts</div>
+        <h3>Washington Highways by Milepost: Linear Referencing and QC</h3>
+        <p>I located salmon-blocking culverts on WSDOT's state route system in ArcGIS Pro, built QC rules that flagged 15 records and 7 milepost breaks for review, and overlaid 2023 traffic volumes: 75 barriers sit under roads carrying more than 100,000 vehicles a day. Includes an SOP and a rerunnable ArcPy pipeline.</p>
+        <ul class="tags"><li>ArcGIS Pro</li><li>ArcPy</li><li>Linear referencing</li><li>Dynamic segmentation</li><li>QA/QC</li></ul>
+        <div class="actions">
+          <a href="https://github.com/shaerlimtiaco/wa-highway-lrs">Code, SOP and write-up</a>
+        </div>
+      </article>
+      <article class="card">
+        <div class="stat">About 12%</div>
+        <div class="stat-label">Of the seafloor studied rests on 1930s surveys</div>
+        <h3>Puget Sound Bathymetry: Qualifying NOAA's National Bathymetric Source</h3>
+        <p>I mosaicked 14 NOAA BlueTopo tiles, verified every file against its published checksum, and traced each pixel back to the survey behind it. Survey age matters: 1930s surveys carry a median uncertainty of 9.5 m, versus 1.1 m for the 2000s.</p>
+        <ul class="tags"><li>Python</li><li>rasterio</li><li>NOAA BlueTopo</li><li>Vertical datums</li><li>Raster analysis</li></ul>
+        <div class="actions">
+          <a href="https://github.com/shaerlimtiaco/puget-sound-bathymetry">Code and write-up</a>
+        </div>
+      </article>
+      <article class="card">
         <div class="stat">Daily</div>
         <div class="stat-label">Updates itself every morning</div>
         <h3>Puget Sound Hazards Web Map</h3>
@@ -185,8 +205,8 @@
   <section>
     <h2>What I work with</h2>
     <div class="skills">
-      <div><h3>GIS</h3><p>ArcGIS Pro, ArcGIS Online, ArcGIS Dashboards, ArcGIS StoryMaps, QGIS, ArcPy, ModelBuilder, PostGIS, linear referencing, network analysis, Google Earth, OpenStreetMap</p></div>
-      <div><h3>Data and code</h3><p>Python (GeoPandas, pandas, Shapely, NetworkX), SQL, PostgreSQL, ArcGIS REST services, Census API, JavaScript (Leaflet), Git and GitHub Actions</p></div>
+      <div><h3>GIS</h3><p>ArcGIS Pro, ArcGIS Online, ArcGIS Dashboards, ArcGIS StoryMaps, QGIS, ArcPy, ModelBuilder, PostGIS, linear referencing and dynamic segmentation, network analysis, raster analysis, Google Earth, OpenStreetMap</p></div>
+      <div><h3>Data and code</h3><p>Python (GeoPandas, pandas, Shapely, NetworkX, rasterio), SQL, PostgreSQL, ArcGIS REST services, Census API, JavaScript (Leaflet), Git and GitHub Actions</p></div>
       <div><h3>Reporting</h3><p>Tableau, Amazon QuickSight, Google Sheets, Google Slides, web maps and executive summaries</p></div>
     </div>
   </section>
