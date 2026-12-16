@@ -142,9 +142,9 @@
       <article class="card">
         <div class="stat">10,787 = 10,787</div>
         <div class="stat-label">Rows loaded vs. the USGS feed's own count</div>
-        <h3>Earthquakes Near South Sound Cities: dbt + BigQuery</h3>
-        <p>An ELT pipeline that loads the USGS earthquake feed into BigQuery and models it with dbt. Loads append, so history is kept; staging removes duplicates (21,571 raw rows to 10,787 unique earthquakes); 11 tests pass, including a spatial distance check. Metrics in the dbt semantic layer count distinct earthquakes, so one quake near several cities isn't counted twice: 5 earthquakes came within 10 miles of the 14 cities, not 37.</p>
-        <ul class="tags"><li>BigQuery</li><li>dbt</li><li>Semantic layer (MetricFlow)</li><li>SQL</li><li>Data reconciliation</li></ul>
+        <h3>Earthquakes Near South Sound Cities: dbt + BigQuery, Rebuilt on Databricks</h3>
+        <p>An ELT pipeline that loads the USGS earthquake feed into BigQuery and models it with dbt. Loads append, so history is kept; staging removes duplicates (21,571 raw rows to 10,787 unique earthquakes); 11 tests pass, including a spatial distance check. Metrics in the dbt semantic layer count distinct earthquakes, so one quake near several cities isn't counted twice: 5 earthquakes came within 10 miles of the 14 cities, not 37. I rebuilt the pipeline on Databricks with PySpark and Delta Lake (bronze, silver and gold, run as a Job, with a bronze load that is safe to rerun), and both platforms found the same 37 pairs and 5 earthquakes.</p>
+        <ul class="tags"><li>BigQuery</li><li>dbt</li><li>Semantic layer (MetricFlow)</li><li>Databricks</li><li>PySpark</li><li>Delta Lake</li><li>SQL</li><li>Data reconciliation</li></ul>
         <div class="actions">
           <a href="https://github.com/shaerlimtiaco/wa-hazards-dbt">Code and write-up</a>
         </div>
@@ -216,7 +216,7 @@
     <h2>What I work with</h2>
     <div class="skills">
       <div><h3>GIS</h3><p>ArcGIS Pro, ArcGIS Online, ArcGIS Dashboards, ArcGIS StoryMaps, QGIS, ArcPy, ModelBuilder, PostGIS, linear referencing and dynamic segmentation, network analysis, raster analysis, Google Earth, OpenStreetMap</p></div>
-      <div><h3>Data and code</h3><p>Python (GeoPandas, pandas, Shapely, NetworkX, rasterio), SQL, PostgreSQL, ArcGIS REST services, Census API, Google BigQuery, dbt (models, tests, semantic layer), JavaScript (Leaflet), Git and GitHub Actions</p></div>
+      <div><h3>Data and code</h3><p>Python (GeoPandas, pandas, Shapely, NetworkX, rasterio), SQL, PostgreSQL, ArcGIS REST services, Census API, Google BigQuery, dbt (models, tests, semantic layer), Databricks (PySpark, Delta Lake), JavaScript (Leaflet), Git and GitHub Actions</p></div>
       <div><h3>Reporting</h3><p>Tableau, Amazon QuickSight, Google Sheets, Google Slides, web maps and executive summaries</p></div>
     </div>
   </section>
