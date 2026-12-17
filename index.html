@@ -140,6 +140,14 @@
     <p class="section-note">All built on Seattle&ndash;Tacoma public data and published with documented code.</p>
     <div class="grid">
       <article class="card">
+        <div class="stat">184 crossovers, 9 nT</div>
+        <div class="stat-label">Typical tie-line disagreement after QC</div>
+        <h3>Puget Sound Aeromagnetic Survey: QC, Gridding and Edge Detection</h3>
+        <p>I reprocessed the USGS 1973 Puget Sound aeromagnetic survey (6,723 readings on 74 flight lines) in Python. QC showed all 30 IGRF jumps were gaps between readings, not errors; a profile test removed 10 out-of-order points on one line; and 184 tie-line crossovers agreed within 9 nT typically, so no leveling correction was needed. I converted NAD27 to NAD83 with NOAA's shift grid (about 103 m), gridded at 400 m (a hidden-line test missed by 8 to 11 nT typically), reduced the grid to the pole, and traced edges with horizontal gradient and tilt angle. The strongest edge runs east&ndash;west near Bremerton, a candidate for the Seattle Fault zone that I'm checking against USGS fault data.</p>
+        <ul class="tags"><li>Python</li><li>pandas</li><li>pyproj</li><li>Verde</li><li>Harmonica</li><li>Geophysics QC</li><li>Gridding</li><li>Reduction to the pole</li></ul>
+        <div class="actions"><span>Code and write-up in progress</span></div>
+      </article>
+      <article class="card">
         <div class="stat">10,787 = 10,787</div>
         <div class="stat-label">Rows loaded vs. the USGS feed's own count</div>
         <h3>Earthquakes Near South Sound Cities: dbt + BigQuery, Rebuilt on Databricks</h3>
@@ -215,8 +223,8 @@
   <section>
     <h2>What I work with</h2>
     <div class="skills">
-      <div><h3>GIS</h3><p>ArcGIS Pro, ArcGIS Online, ArcGIS Dashboards, ArcGIS StoryMaps, QGIS, ArcPy, ModelBuilder, PostGIS, linear referencing and dynamic segmentation, network analysis, raster analysis, Google Earth, OpenStreetMap</p></div>
-      <div><h3>Data and code</h3><p>Python (GeoPandas, pandas, Shapely, NetworkX, rasterio), SQL, PostgreSQL, ArcGIS REST services, Census API, Google BigQuery, dbt (models, tests, semantic layer), Databricks (PySpark, Delta Lake), JavaScript (Leaflet), Git and GitHub Actions</p></div>
+      <div><h3>GIS</h3><p>ArcGIS Pro (since 2018), ArcGIS Enterprise and Portal (versioned editing, publishing and sharing layers), Esri Roads and Highways, Workflow Manager, ArcGIS Online, ArcGIS Dashboards, ArcGIS StoryMaps, QGIS, ArcPy, ModelBuilder, PostGIS, linear referencing and dynamic segmentation, network analysis, raster analysis, Google Earth, OpenStreetMap</p></div>
+      <div><h3>Data and code</h3><p>Python (GeoPandas, pandas, Shapely, NetworkX, rasterio), geophysical data processing (Verde, Harmonica, pyproj), SQL, PostgreSQL, ArcGIS REST services, Census API, Google BigQuery, dbt (models, tests, semantic layer), Databricks (PySpark, Delta Lake), JavaScript (Leaflet), Git and GitHub Actions</p></div>
       <div><h3>Reporting</h3><p>Tableau, Amazon QuickSight, Google Sheets, Google Slides, web maps and executive summaries</p></div>
     </div>
   </section>
@@ -249,23 +257,39 @@
       <div class="job">
         <div class="job-head"><div><strong>GIS Specialist</strong><span>Cognizant &ndash; Google Maps</span></div><span class="when">2020 &ndash; 2021</span></div>
         <ul>
+          <li>Edited road and highway data with Esri Roads and Highways and Workflow Manager in ArcGIS Pro, working in the team's ArcGIS Enterprise environment.</li>
           <li>Vetted and mapped data from government agencies, nonprofits and contractors into Google Maps; chosen for the team's Validation group.</li>
           <li>Pieced together 13 multi-page CAD construction plans that the rest of the team passed on, and mapped the missing features.</li>
           <li>Wrote ArcPy scripts that took over repetitive quality checks the team used to do by hand.</li>
         </ul>
       </div>
       <div class="job">
-        <div class="job-head"><div><strong>GIS Technician</strong><span>Apple Maps (via Mindlance)</span></div><span class="when">2020</span></div>
+        <div class="job-head"><div><strong>GIS Technician</strong><span>Apple Maps (via Mindlance)</span></div><span class="when">Mar &ndash; Sep 2020</span></div>
         <ul>
           <li>Mapped roads and paths in OpenStreetMap for countries where Apple Maps had little or no data.</li>
-          <li>Chosen for the QA/QC team and for a special team that tested new AI mapping tools before release.</li>
+          <li>Chosen for the QA/QC team and for a special team that tested new AI mapping tools before release, reporting errors so they could be fixed.</li>
+          <li>Researched several of the countries being mapped to give the team local context.</li>
         </ul>
       </div>
       <div class="job">
-        <div class="job-head"><div><strong>GIS Technician Intern</strong><span>Quantum Spatial (now NV5)</span></div><span class="when">2019</span></div>
+        <div class="job-head"><div><strong>GIS Technician Intern</strong><span>Quantum Spatial (now NV5)</span></div><span class="when">Jan &ndash; Oct 2019</span></div>
         <ul>
           <li>Assessed utility infrastructure on military bases; my reports were used to set each base's utility funding.</li>
           <li>Migrated infrastructure data to the SDSFIE standard and wrote templates and training docs for future interns.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <section>
+    <h2>Education</h2>
+    <div class="experience">
+      <div class="job">
+        <div class="job-head"><div><strong>B.S., Environmental Science and Policy</strong><span>University of South Florida St. Petersburg</span></div><span class="when">Dec 2019</span></div>
+        <ul>
+          <li>Mapped and analyzed wetlands in ArcGIS Pro for wetlands coursework.</li>
+          <li>Collected and mapped water quality data from the Gulf of Mexico off Fort De Soto Beach in ArcGIS Pro (Field Methods).</li>
+          <li>Built GIS maps of land and water resources and further wetlands analysis in ArcGIS Pro (Environmental Science).</li>
+          <li>Used ArcGIS Enterprise and PostgreSQL to manage and share spatial data.</li>
         </ul>
       </div>
     </div>
