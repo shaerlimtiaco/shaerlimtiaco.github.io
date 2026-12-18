@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Shae Limtiaco | GIS Analyst Portfolio</title>
+<title>Shae Limtiaco | GIS Analyst and GIS Developer Portfolio</title>
 <meta name="description" content="GIS analyst portfolio: EV charging and transportation equity analysis, linear referencing, bathymetry, spatial analysis, data pipelines, web maps and site screening projects in Washington State.">
 <style>
   :root { --ink:#1f2a33; --muted:#5b6770; --line:#dde3e7; --bg:#f6f8f9; --card:#ffffff; --accent:#1f6f5c; --accent-soft:#e3f1ec; }
@@ -56,8 +56,8 @@
 <header>
   <div class="wrap hero">
     <h1>Shae Limtiaco</h1>
-    <p class="role">GIS Analyst &middot; Transportation &amp; Environmental GIS &middot; Spatial Analysis, Data Quality and Python &middot; Federal Way, WA</p>
-    <p class="intro">I turn messy spatial data into answers people can act on. I've done GIS work on Google Maps, Apple Maps and FEMA's flood mapping program, and managed analytics projects at Amazon Web Services. These projects use public Washington data to show how I work: I check the data before I trust it, and I explain what the results mean. My newest work is a connected series on zero-emission transportation, where each project builds on the data and methods of the last.</p>
+    <p class="role">GIS Analyst &middot; GIS Developer &middot; Transportation &amp; Environmental GIS &middot; Spatial Analysis, Data Quality and Python &middot; Federal Way, WA</p>
+    <p class="intro">I turn messy spatial data into answers people can act on. I've done GIS work on Google Maps, Apple Maps and FEMA's flood mapping program, and managed analytics projects at Amazon Web Services. These projects use public Washington data to show how I work: I check the data before I trust it, and I explain what the results mean. I've also started building and deploying GIS software, beginning with a live web app that has its own database, API and map, backed by automated tests. Alongside it, I'm building a connected series on zero-emission transportation, where each project builds on the data and methods of the last.</p>
     <nav class="links">
       <a class="primary" href="https://github.com/shaerlimtiaco">GitHub</a>
       <a href="https://linkedin.com/in/slimtiaco">LinkedIn</a>
@@ -67,6 +67,28 @@
   </div>
 </header>
 <main class="wrap">
+  <section>
+    <h2>Live web app</h2>
+    <p class="section-note">A full-stack GIS app you can use right now: database, API and map, all online.</p>
+    <div class="featured">
+      <article class="feature">
+        <img src="puget_hazards_map.png" alt="Puget Sound Hazards Explorer: earthquakes and fault lines found within 25 km of Seattle, with purple magnetic edges near Bremerton">
+        <div class="body">
+          <div class="stat">0.44 km</div>
+          <div class="stat-label">Average distance from a 1973 magnetic edge to the mapped Seattle fault zone</div>
+          <h3>Puget Sound Hazards Explorer</h3>
+          <p>Click anywhere around Puget Sound to see recent earthquakes and USGS-mapped faults nearby, plus magnetic edges I traced from a 1973 aeromagnetic survey. Behind the map is my own API: a FastAPI service in Docker on Render, a PostGIS database on Neon, and 44 automated tests that run on every change. The magnetic edges line up with the Seattle fault zone (0.44 and 0.85 km on average), independently reproducing published USGS results. Testing caught a distance method that looked right but was measuring to a fault that crossed the edge instead of the one it follows.</p>
+          <ul class="tags"><li>FastAPI</li><li>PostGIS</li><li>Docker</li><li>ArcGIS Maps SDK for JavaScript</li><li>pytest</li><li>GitHub Actions</li><li>Render</li><li>Neon</li></ul>
+          <div class="actions">
+            <a href="https://shaerlimtiaco.github.io/wa-quakes-api/">Live map</a>
+            <a href="https://wa-quakes-api.onrender.com/docs">API docs</a>
+            <a href="https://github.com/shaerlimtiaco/wa-quakes-api">Code and write-up</a>
+          </div>
+          <p style="margin:12px 0 0;font-size:.85rem;color:var(--muted)">Runs on a free server that sleeps when idle, so the first visit can take up to a minute.</p>
+        </div>
+      </article>
+    </div>
+  </section>
   <section>
     <h2>Now building: zero-emission transportation in Washington</h2>
     <p class="section-note">A connected series. The equity analysis reuses the charging stations from the gap analysis, and the next projects will add truck charging, hydrogen and a monthly progress report.</p>
@@ -143,9 +165,9 @@
         <div class="stat">184 crossovers, 9 nT</div>
         <div class="stat-label">Typical tie-line disagreement after QC</div>
         <h3>Puget Sound Aeromagnetic Survey: QC, Gridding and Edge Detection</h3>
-        <p>I reprocessed the USGS 1973 Puget Sound aeromagnetic survey (6,723 readings on 74 flight lines) in Python. QC showed all 30 IGRF jumps were gaps between readings, not errors; a profile test removed 10 out-of-order points on one line; and 184 tie-line crossovers agreed within 9 nT typically, so no leveling correction was needed. I converted NAD27 to NAD83 with NOAA's shift grid (about 103 m), gridded at 400 m (a hidden-line test missed by 8 to 11 nT typically), reduced the grid to the pole, and traced edges with horizontal gradient and tilt angle. The strongest edge runs east&ndash;west near Bremerton, a candidate for the Seattle Fault zone that I'm checking against USGS fault data.</p>
+        <p>I reprocessed the USGS 1973 Puget Sound aeromagnetic survey (6,723 readings on 74 flight lines) in Python. QC showed all 30 IGRF jumps were gaps between readings, not errors; a profile test removed 10 out-of-order points on one line; and 184 tie-line crossovers agreed within 9 nT typically, so no leveling correction was needed. I converted NAD27 to NAD83 with NOAA's shift grid (about 103 m), gridded at 400 m (a hidden-line test missed by 8 to 11 nT typically), reduced the grid to the pole, and traced edges with horizontal gradient and tilt angle. The strongest edges run east&ndash;west near Bremerton and line up with the mapped Seattle fault zone, averaging 0.44 and 0.85 km from its strands: an independent reproduction of published USGS results.</p>
         <ul class="tags"><li>Python</li><li>pandas</li><li>pyproj</li><li>Verde</li><li>Harmonica</li><li>Geophysics QC</li><li>Gridding</li><li>Reduction to the pole</li></ul>
-        <div class="actions"><a href="https://github.com/shaerlimtiaco/puget-aeromag">Code and write-up</a></div>
+        <div class="actions"><a href="https://shaerlimtiaco.github.io/wa-quakes-api/">See it on the live map</a><a href="https://github.com/shaerlimtiaco/puget-aeromag">Code and write-up</a></div>
       </article>
       <article class="card">
         <div class="stat">10,787 = 10,787</div>
@@ -224,7 +246,7 @@
     <h2>What I work with</h2>
     <div class="skills">
       <div><h3>GIS</h3><p>ArcGIS Pro (since 2018), ArcGIS Enterprise and Portal (versioned editing, publishing and sharing layers), Esri Roads and Highways, Workflow Manager, ArcGIS Online, ArcGIS Dashboards, ArcGIS StoryMaps, QGIS, ArcPy, ModelBuilder, PostGIS, linear referencing and dynamic segmentation, network analysis, raster analysis, Google Earth, OpenStreetMap</p></div>
-      <div><h3>Data and code</h3><p>Python (GeoPandas, pandas, Shapely, NetworkX, rasterio), geophysical data processing (Verde, Harmonica, pyproj), SQL, PostgreSQL, ArcGIS REST services, Census API, Google BigQuery, dbt (models, tests, semantic layer), Databricks (PySpark, Delta Lake), JavaScript (Leaflet), Git and GitHub Actions</p></div>
+      <div><h3>Data and code</h3><p>Python (GeoPandas, pandas, Shapely, NetworkX, rasterio), geophysical data processing (Verde, Harmonica, pyproj), SQL, PostgreSQL, ArcGIS REST services, Census API, Google BigQuery, dbt (models, tests, semantic layer), Databricks (PySpark, Delta Lake), JavaScript (Leaflet, ArcGIS Maps SDK for JavaScript), FastAPI, REST APIs and GeoJSON, Docker, pytest, Git and GitHub Actions, deployment on Render, Neon and GitHub Pages</p></div>
       <div><h3>Reporting</h3><p>Tableau, Amazon QuickSight, Google Sheets, Google Slides, web maps and executive summaries</p></div>
     </div>
   </section>
