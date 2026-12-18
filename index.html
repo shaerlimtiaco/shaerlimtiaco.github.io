@@ -57,7 +57,7 @@
   <div class="wrap hero">
     <h1>Shae Limtiaco</h1>
     <p class="role">GIS Analyst &middot; GIS Developer &middot; Transportation &amp; Environmental GIS &middot; Spatial Analysis, Data Quality and Python &middot; Federal Way, WA</p>
-    <p class="intro">I turn messy spatial data into answers people can act on. I've done GIS work on Google Maps, Apple Maps and FEMA's flood mapping program, and managed analytics projects at Amazon Web Services. These projects use public Washington data to show how I work: I check the data before I trust it, and I explain what the results mean. I've also started building and deploying GIS software, beginning with a live web app that has its own database, API and map, backed by automated tests. Alongside it, I'm building a connected series on zero-emission transportation, where each project builds on the data and methods of the last.</p>
+    <p class="intro">I turn messy spatial data into answers people can act on. I've done GIS work on Google Maps, Apple Maps and FEMA's flood mapping program, and managed analytics projects at Amazon Web Services. These projects use public Washington data to show how I work: I check the data before I trust it, and I explain what the results mean. I've also started building and deploying GIS software, beginning with a live web app that brings my earthquake, highway, fish passage and flood projects together in one database, API and map, backed by automated tests. Alongside it, I'm building a connected series on zero-emission transportation, where each project builds on the data and methods of the last.</p>
     <nav class="links">
       <a class="primary" href="https://github.com/shaerlimtiaco">GitHub</a>
       <a href="https://linkedin.com/in/slimtiaco">LinkedIn</a>
@@ -72,13 +72,14 @@
     <p class="section-note">A full-stack GIS app you can use right now: database, API and map, all online.</p>
     <div class="featured">
       <article class="feature">
-        <img src="puget_hazards_map.png" alt="Puget Sound Hazards Explorer: earthquakes and fault lines found within 25 km of Seattle, with purple magnetic edges near Bremerton">
+        <img src="puget_hazards_map.png" alt="Puget Sound Hazards Explorer in downtown Kent: FEMA flood zones near the click, state highways, and fish passage barriers on their routes">
         <div class="body">
-          <div class="stat">0.44 km</div>
-          <div class="stat-label">Average distance from a 1973 magnetic edge to the mapped Seattle fault zone</div>
+          <div class="stat">349 of 349</div>
+          <div class="stat-label">Culvert locations on the state highway network that match ArcGIS Pro within 0.01 mile</div>
           <h3>Puget Sound Hazards Explorer</h3>
-          <p>Click anywhere around Puget Sound to see recent earthquakes and USGS-mapped faults nearby, plus magnetic edges I traced from a 1973 aeromagnetic survey. Behind the map is my own API: a FastAPI service in Docker on Render, a PostGIS database on Neon, and 44 automated tests that run on every change. The magnetic edges line up with the Seattle fault zone (0.44 and 0.85 km on average), independently reproducing published USGS results. Testing caught a distance method that looked right but was measuring to a fault that crossed the edge instead of the one it follows.</p>
-          <ul class="tags"><li>FastAPI</li><li>PostGIS</li><li>Docker</li><li>ArcGIS Maps SDK for JavaScript</li><li>pytest</li><li>GitHub Actions</li><li>Render</li><li>Neon</li></ul>
+          <p>Click anywhere around Puget Sound and the map answers several questions at once: recent earthquakes and mapped faults nearby, the nearest state highway and its route measure, whether the spot is in a FEMA flood zone, and how many of the city's buildings are exposed. Behind it is my own API: a FastAPI service in Docker on Render, a PostGIS database on Neon, and 104 automated tests that run on every change.</p>
+          <p>Each layer is checked against an independent source. Salmon-blocking culverts located with PostGIS linear referencing match ArcGIS Pro on all 349 comparable sites. Flood exposure for 14 cities, recomputed from 817,520 buildings and FEMA flood maps, matches my earlier analysis on every city's building count. Magnetic edges I traced from a 1973 aeromagnetic survey line up with the Seattle fault zone (0.44 and 0.85 km on average), reproducing published USGS results. Testing caught real bugs along the way, including measuring in degrees instead of meters and a map that filled in a floodway's hole.</p>
+          <ul class="tags"><li>FastAPI</li><li>PostGIS</li><li>Linear referencing</li><li>Docker</li><li>ArcGIS Maps SDK for JavaScript</li><li>pytest</li><li>GitHub Actions</li><li>Render</li><li>Neon</li></ul>
           <div class="actions">
             <a href="https://shaerlimtiaco.github.io/wa-quakes-api/">Live map</a>
             <a href="https://wa-quakes-api.onrender.com/docs">API docs</a>
