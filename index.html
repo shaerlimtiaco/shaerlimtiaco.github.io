@@ -57,7 +57,7 @@
   <div class="wrap hero">
     <h1>Shae Limtiaco</h1>
     <p class="role">GIS Analyst &middot; GIS Developer &middot; Transportation &amp; Environmental GIS &middot; Spatial Analysis, Data Quality and Python &middot; Federal Way, WA</p>
-    <p class="intro">I turn messy spatial data into answers people can act on. I've done GIS work on Google Maps, Apple Maps and FEMA's flood mapping program, and managed analytics projects at Amazon Web Services. These projects use public Washington data to show how I work: I check the data before I trust it, and I explain what the results mean. I've also started building and deploying GIS software, beginning with a live web app that brings my earthquake, highway, fish passage and flood projects together in one database, API and map, backed by automated tests. Alongside it, I'm building a connected series on zero-emission transportation, where each project builds on the data and methods of the last.</p>
+    <p class="intro">I turn messy spatial data into answers people can act on. I've done GIS work on Google Maps, Apple Maps and FEMA's flood mapping program, and managed analytics projects at Amazon Web Services. These projects use public Washington data to show how I work: I check the data before I trust it, and I explain what the results mean. I've also started building and deploying GIS software, beginning with a live web app that brings my earthquake, highway, fish passage and flood projects together in one database, API and map, backed by automated tests. Alongside it, I'm building a connected series on zero-emission transportation, where each project builds on the data and methods of the last. I also contribute to open-source GIS tools, including three merged code fixes to Fetchez, part of CIRES's toolkit for NOAA's coastal elevation models.</p>
     <nav class="links">
       <a class="primary" href="https://github.com/shaerlimtiaco">GitHub</a>
       <a href="https://linkedin.com/in/slimtiaco">LinkedIn</a>
@@ -254,6 +254,35 @@
           <a href="https://github.com/shaerlimtiaco/osm-completeness">Code and write-up</a>
         </div>
       </article>
+    </div>
+  </section>
+  <section>
+    <h2>Open-source contributions</h2>
+    <p class="section-note">Real fixes to GIS tools other people use, reviewed and merged by their maintainers.</p>
+    <div class="experience">
+      <div class="job">
+        <div class="job-head"><div><strong>Fetchez</strong><span>CIRES / University of Colorado &ndash; geospatial data fetching for the Continuous DEMs toolkit behind NOAA's coastal elevation models</span></div><span class="when">Dec 2026</span></div>
+        <ul>
+          <li>Three code pull requests merged (<a href="https://github.com/continuous-dems/fetchez/pull/611">#611</a>, <a href="https://github.com/continuous-dems/fetchez/pull/615">#615</a>, <a href="https://github.com/continuous-dems/fetchez/pull/616">#616</a>): audited how data modules report their footprints, then fixed 13 modules so each result keeps its geometry, plus a typo that crashed every successful run of one module.</li>
+          <li>Backed each fix with no-network regression tests that fail before the change and pass after; the maintainer added me to the project's authors list.</li>
+          <li>Follow-up <a href="https://github.com/continuous-dems/fetchez/pull/617">#617</a> adds a test that catches copy-pasted module class names, which found two of them.</li>
+        </ul>
+      </div>
+      <div class="job">
+        <div class="job-head"><div><strong>GratisGIS QGIS plugin</strong><span>End-to-end testing for the maintainer</span></div><span class="when">Dec 2026</span></div>
+        <ul>
+          <li>Tested six releases on QGIS 4 with network and plugin logs, covering search, publishing, offline clones, sync and edit conflicts.</li>
+          <li>Found a data-loss bug where sync offered the clone's hidden tables and planned to delete every feature, plus failed new-feature syncs and lost partial-sync progress. All were fixed and shipped in <a href="https://github.com/palavido-dev/gratis-gis-qgis/issues/2">v1.0.8</a>.</li>
+        </ul>
+      </div>
+      <div class="job">
+        <div class="job-head"><div><strong>More contributions</strong><span>GratisGIS, globato, a QGIS plugin and HOT</span></div><span class="when">Dec 2026</span></div>
+        <ul>
+          <li>Merged a <a href="https://github.com/palavido-dev/gratis-gis/pull/1887">GratisGIS help page</a> for uploading shapefiles, GeoJSON and GeoPackages, and <a href="https://github.com/sayem088/QGIS_Plugin_WPDB_Spatial_Engine/pull/4">sample-data docs</a> for a QGIS plugin.</li>
+          <li>Reported a globato Quickstart bug where a recipe pointing to a missing data bundle ran "successfully" with no output, and a NoData error that skewed a QGIS plugin's statistics (38.96% vs 20.15%).</li>
+          <li>Volunteer mapper for OpenStreetMap and the Humanitarian OpenStreetMap Team.</li>
+        </ul>
+      </div>
     </div>
   </section>
   <section>
