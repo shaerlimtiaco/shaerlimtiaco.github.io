@@ -92,7 +92,7 @@
   </section>
   <section>
     <h2>Now building: zero-emission transportation in Washington</h2>
-    <p class="section-note">A connected series. The equity analysis reuses the charging stations from the gap analysis, and the next projects will add truck charging, hydrogen and a monthly progress report.</p>
+    <p class="section-note">A connected series. The equity analysis reuses the charging stations from the gap analysis, a spatial regression in R tests its findings, and the next projects will add truck charging, hydrogen and a monthly progress report.</p>
     <div class="featured">
       <article class="feature">
         <img src="https://raw.githubusercontent.com/shaerlimtiaco/wa-ev-equity/main/ev_by_ehd_rank.png" alt="Chart: EVs per 1,000 residents fall from 77 to 18 as environmental health disparities rank rises, while the share of renters rises">
@@ -105,6 +105,19 @@
           <div class="actions">
             <a href="https://arcg.is/y8vjH2">StoryMap</a>
             <a href="https://github.com/shaerlimtiaco/wa-ev-equity">Code and write-up</a>
+          </div>
+        </div>
+      </article>
+      <article class="feature">
+        <img src="https://raw.githubusercontent.com/shaerlimtiaco/wa-ev-equity-r/main/outputs/model2_residuals_map.png" alt="Map of Washington census tracts showing where a non-spatial regression over-predicted EVs (blue, mostly rural Eastern Washington) and under-predicted them (red, around Puget Sound)">
+        <div class="body">
+          <div class="stat">0.45 &rarr; &minus;0.09</div>
+          <div class="stat-label">Moran's I of model errors, before and after the spatial model</div>
+          <h3>Who Drives Electric? Spatial Regression in R</h3>
+          <p>I tested the EV equity findings with regression in R across 1,769 census tracts. A standard model's errors clustered on the map (Moran's I 0.45), so I fit a spatial error model, which removed the clustering. Accounting for location shrank the poverty effect by more than two thirds and flipped the renter effect: tracts with more poverty and more renters have fewer EVs, even with the same charger access.</p>
+          <ul class="tags"><li>R</li><li>sf</li><li>tidyverse</li><li>spdep</li><li>spatialreg</li><li>Spatial regression</li><li>Moran's I</li></ul>
+          <div class="actions">
+            <a href="https://github.com/shaerlimtiaco/wa-ev-equity-r">Code and write-up</a>
           </div>
         </div>
       </article>
@@ -247,7 +260,7 @@
     <h2>What I work with</h2>
     <div class="skills">
       <div><h3>GIS</h3><p>ArcGIS Pro (since 2018), ArcGIS Enterprise and Portal (versioned editing, publishing and sharing layers), Esri Roads and Highways, Workflow Manager, ArcGIS Online, ArcGIS Dashboards, ArcGIS StoryMaps, QGIS, ArcPy, ModelBuilder, PostGIS, linear referencing and dynamic segmentation, network analysis, raster analysis, Google Earth, OpenStreetMap</p></div>
-      <div><h3>Data and code</h3><p>Python (GeoPandas, pandas, Shapely, NetworkX, rasterio), geophysical data processing (Verde, Harmonica, pyproj), SQL, PostgreSQL, ArcGIS REST services, Census API, Google BigQuery, dbt (models, tests, semantic layer), Databricks (PySpark, Delta Lake), JavaScript (Leaflet, ArcGIS Maps SDK for JavaScript), FastAPI, REST APIs and GeoJSON, Docker, pytest, Git and GitHub Actions, deployment on Render, Neon and GitHub Pages</p></div>
+      <div><h3>Data and code</h3><p>Python (GeoPandas, pandas, Shapely, NetworkX, rasterio), R (sf, tidyverse, spdep, spatialreg), spatial regression and spatial autocorrelation (Moran's I), geophysical data processing (Verde, Harmonica, pyproj), SQL, PostgreSQL, ArcGIS REST services, Census API, Google BigQuery, dbt (models, tests, semantic layer), Databricks (PySpark, Delta Lake), JavaScript (Leaflet, ArcGIS Maps SDK for JavaScript), FastAPI, REST APIs and GeoJSON, Docker, pytest, Git and GitHub Actions, deployment on Render, Neon and GitHub Pages</p></div>
       <div><h3>Reporting</h3><p>Tableau, Amazon QuickSight, Google Sheets, Google Slides, web maps and executive summaries</p></div>
     </div>
   </section>
