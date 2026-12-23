@@ -56,8 +56,8 @@
 <header>
   <div class="wrap hero">
     <h1>Shae Limtiaco</h1>
-    <p class="role">GIS Analyst &middot; GIS Developer &middot; Transportation &amp; Environmental GIS &middot; Spatial Analysis, Data Quality and Python &middot; Federal Way, WA</p>
-    <p class="intro">I turn messy spatial data into answers people can act on. I've done GIS work on Google Maps, Apple Maps and FEMA's flood mapping program, and managed analytics projects at Amazon Web Services. These projects use public Washington data to show how I work: I check the data before I trust it, and I explain what the results mean. I've also started building and deploying GIS software, beginning with a live web app that brings my earthquake, highway, fish passage and flood projects together in one database, API and map, backed by automated tests. Alongside it, I'm building a connected series on zero-emission transportation, where each project builds on the data and methods of the last. I also contribute to open-source GIS tools, including three merged code fixes to Fetchez, part of CIRES's toolkit for NOAA's coastal elevation models.</p>
+    <p class="role">GIS Analyst &middot; GIS Developer &middot; Coastal, Environmental &amp; Hazards GIS &middot; QA/QC, Python and Open Source &middot; Federal Way, WA</p>
+    <p class="intro">I build and check GIS data and tools for coastal, environmental and hazards work, so the people who rely on them can trust the answer. I've done GIS on FEMA's flood mapping program, Google Maps and Apple Maps, and managed analytics projects at Amazon Web Services. Here I use Puget Sound public data to show how I work: I check data before I trust it, trace problems to their cause, and explain what the results mean. My live hazards app brings earthquakes, flood risk, state highways and salmon-blocking culverts into one tested database, API and map. I also contribute to open-source tools behind NOAA's coastal elevation models, with four merged code fixes to CIRES's Fetchez. An advanced diver, I'm happiest when the work touches the water.</p>
     <nav class="links">
       <a class="primary" href="https://github.com/shaerlimtiaco">GitHub</a>
       <a href="https://linkedin.com/in/slimtiaco">LinkedIn</a>
@@ -91,66 +91,48 @@
     </div>
   </section>
   <section>
-    <h2>Now building: zero-emission transportation in Washington</h2>
-    <p class="section-note">A connected series. The equity analysis reuses the charging stations from the gap analysis, a spatial regression in R tests its findings, and the next projects will add truck charging, hydrogen and a monthly progress report.</p>
-    <div class="featured">
-      <article class="feature">
-        <img src="https://raw.githubusercontent.com/shaerlimtiaco/wa-ev-equity/main/ev_by_ehd_rank.png" alt="Chart: EVs per 1,000 residents fall from 77 to 18 as environmental health disparities rank rises, while the share of renters rises">
-        <div class="body">
-          <div class="stat">18 vs. 77</div>
-          <div class="stat-label">EVs per 1,000 residents, most vs. least burdened communities</div>
-          <h3>EV Ownership and Environmental Health Disparities</h3>
-          <p>I joined 303,453 registered EVs with the Department of Health's Environmental Health Disparities Map and Census data across 1,770 census tracts. The most burdened communities own EVs at one quarter the rate of the least burdened, yet have more public chargers per person. Poverty, not charger access, has the strongest link.</p>
-          <ul class="tags"><li>Python</li><li>GeoPandas</li><li>Census API</li><li>ArcGIS Online</li><li>ArcGIS StoryMaps</li><li>Environmental justice</li></ul>
-          <div class="actions">
-            <a href="https://arcg.is/y8vjH2">StoryMap</a>
-            <a href="https://github.com/shaerlimtiaco/wa-ev-equity">Code and write-up</a>
-          </div>
-        </div>
-      </article>
-      <article class="feature">
-        <img src="https://raw.githubusercontent.com/shaerlimtiaco/wa-ev-equity-r/main/outputs/model2_residuals_map.png" alt="Map of Washington census tracts showing where a non-spatial regression over-predicted EVs (blue, mostly rural Eastern Washington) and under-predicted them (red, around Puget Sound)">
-        <div class="body">
-          <div class="stat">0.45 &rarr; &minus;0.09</div>
-          <div class="stat-label">Moran's I of model errors, before and after the spatial model</div>
-          <h3>Who Drives Electric? Spatial Regression in R</h3>
-          <p>I tested the EV equity findings with regression in R across 1,769 census tracts. A standard model's errors clustered on the map (Moran's I 0.45), so I fit a spatial error model, which removed the clustering. Accounting for location shrank the poverty effect by more than two thirds and flipped the renter effect: tracts with more poverty and more renters have fewer EVs, even with the same charger access.</p>
-          <ul class="tags"><li>R</li><li>sf</li><li>tidyverse</li><li>spdep</li><li>spatialreg</li><li>Spatial regression</li><li>Moran's I</li></ul>
-          <div class="actions">
-            <a href="https://github.com/shaerlimtiaco/wa-ev-equity-r">Code and write-up</a>
-          </div>
-        </div>
-      </article>
-      <article class="feature">
-        <img src="https://raw.githubusercontent.com/shaerlimtiaco/wa-ev-charging-gaps/main/map.png" alt="Map of Washington EV corridors colored by distance to the nearest NEVI-capable fast charger">
-        <div class="body">
-          <div class="stat">32%</div>
-          <div class="stat-label">Of EV corridor miles more than 25 miles from a NEVI-standard charger</div>
-          <h3>EV Fast-Charging Gaps on Washington's Highways</h3>
-          <p>I checked 3,264 public charging stations against federal NEVI standards and measured coverage along Washington's 2,282 miles of EV corridors as one connected road network. I-5 is fully covered; the gaps are on rural US 101, US 2, US 12 and US 97. Mapping my first version showed it nearly doubled the gaps at junctions, so I rebuilt it.</p>
-          <ul class="tags"><li>Python</li><li>NetworkX</li><li>AFDC API</li><li>FHWA corridors</li><li>Network analysis</li></ul>
-          <div class="actions">
-            <a href="https://github.com/shaerlimtiaco/wa-ev-charging-gaps">Code and write-up</a>
-          </div>
-        </div>
-      </article>
+    <h2>Open-source contributions</h2>
+    <p class="section-note">Real fixes to GIS tools other people use, reviewed and merged by their maintainers.</p>
+    <div class="experience">
+      <div class="job">
+        <div class="job-head"><div><strong>Fetchez</strong><span>CIRES / University of Colorado &ndash; geospatial data fetching for the Continuous DEMs toolkit behind NOAA's coastal elevation models</span></div><span class="when">Dec 2026</span></div>
+        <ul>
+          <li>Four code pull requests merged (<a href="https://github.com/continuous-dems/fetchez/pull/611">#611</a>, <a href="https://github.com/continuous-dems/fetchez/pull/615">#615</a>, <a href="https://github.com/continuous-dems/fetchez/pull/616">#616</a>, <a href="https://github.com/continuous-dems/fetchez/pull/617">#617</a>): audited how data modules report their footprints, then fixed 13 modules so each result keeps its geometry, fixed a typo that crashed every successful run of one module, and added a test that catches copy-pasted module class names.</li>
+          <li>Backed each fix with no-network regression tests that fail before the change and pass after; the maintainer added me to the project's authors list.</li>
+          <li>Found that the companion tool globato's Quickstart ran "successfully" with no output because a recipe pointed to a missing data bundle; the maintainer confirmed it, and I followed up with a Fetchez warning for missing bundles (<a href="https://github.com/continuous-dems/fetchez/pull/618">#618</a>) and a globato docs fix (<a href="https://github.com/continuous-dems/globato/pull/364">#364</a>).</li>
+        </ul>
+      </div>
+      <div class="job">
+        <div class="job-head"><div><strong>GratisGIS QGIS plugin</strong><span>End-to-end testing for the maintainer</span></div><span class="when">Dec 2026</span></div>
+        <ul>
+          <li>Tested six releases on QGIS 4 with network and plugin logs, covering search, publishing, offline clones, sync and edit conflicts.</li>
+          <li>Found a data-loss bug where sync offered the clone's hidden tables and planned to delete every feature, plus failed new-feature syncs and lost partial-sync progress. All were fixed and shipped in <a href="https://github.com/palavido-dev/gratis-gis-qgis/issues/2">v1.0.8</a>.</li>
+        </ul>
+      </div>
+      <div class="job">
+        <div class="job-head"><div><strong>More contributions</strong><span>GratisGIS, globato, a QGIS plugin and HOT</span></div><span class="when">Dec 2026</span></div>
+        <ul>
+          <li>Merged a <a href="https://github.com/palavido-dev/gratis-gis/pull/1887">GratisGIS help page</a> for uploading shapefiles, GeoJSON and GeoPackages, and <a href="https://github.com/sayem088/QGIS_Plugin_WPDB_Spatial_Engine/pull/4">sample-data docs</a> for a QGIS plugin.</li>
+          <li>Reported a NoData error that skewed a QGIS plugin's statistics (38.96% vs 20.15%), confirmed by its maintainer.</li>
+          <li>Volunteer mapper for OpenStreetMap and the Humanitarian OpenStreetMap Team.</li>
+        </ul>
+      </div>
     </div>
   </section>
   <section>
     <h2>Featured projects</h2>
-    <p class="section-note">Two projects that show the full path from raw data to a decision.</p>
+    <p class="section-note">One from the water and one from the land, each checked against an independent source.</p>
     <div class="featured">
       <article class="feature">
-        <img src="https://raw.githubusercontent.com/shaerlimtiaco/data-center-site-screening/main/dashboard.png" alt="Tableau dashboard of data center site scores in central Washington">
+        <img style="object-fit:contain;background:#fff" src="https://raw.githubusercontent.com/shaerlimtiaco/puget-sound-bathymetry/main/outputs/depth_and_uncertainty.png" alt="Maps of seafloor depth and uncertainty between Tacoma and Vashon Island from NOAA BlueTopo">
         <div class="body">
-          <div class="stat">99.6 / 100</div>
-          <div class="stat-label">Top site score, Quincy</div>
-          <h3>Washington Data Center Site Screening</h3>
-          <p>I scored 3,298 areas around Quincy, Wenatchee and Malaga on power, fiber and flood risk, then turned the best into 8 site leads tracked in a Google Sheets pipeline. The model ranked Quincy's existing data center corridor first without being told it was there.</p>
-          <ul class="tags"><li>Python</li><li>OSMnx</li><li>H3</li><li>FCC broadband</li><li>FEMA NFHL</li><li>Tableau</li><li>Google Sheets</li></ul>
+          <div class="stat">About 12%</div>
+          <div class="stat-label">Of the seafloor studied still rests on 1930s surveys</div>
+          <h3>Puget Sound Bathymetry: Qualifying NOAA's National Bathymetric Source</h3>
+          <p>How well do we know the seafloor between Tacoma and Vashon Island? I pulled 14 NOAA BlueTopo tiles, verified every file against NOAA's published checksums, and traced each pixel back to the survey behind it. Survey age matters: 1930s surveys carry a median uncertainty of 9.5 m, versus 1.1 m for the 2000s multibeam. A sharp block of high uncertainty off Des Moines traces to a single 1935 survey, and its measured uncertainty matches NOAA's own model for it.</p>
+          <ul class="tags"><li>Python</li><li>rasterio</li><li>NOAA BlueTopo</li><li>Vertical datums</li><li>Raster analysis</li><li>Data provenance</li></ul>
           <div class="actions">
-            <a href="https://public.tableau.com/app/profile/shae.limtiaco/viz/WashingtonDataCenterSiteScreening/Dashboard">Dashboard</a>
-            <a href="https://github.com/shaerlimtiaco/data-center-site-screening">Code and write-up</a>
+            <a href="https://github.com/shaerlimtiaco/puget-sound-bathymetry">Code and write-up</a>
           </div>
         </div>
       </article>
@@ -172,68 +154,17 @@
     </div>
   </section>
   <section>
-    <h2>More projects</h2>
-    <p class="section-note">All built on Seattle&ndash;Tacoma public data and published with documented code.</p>
+    <h2>Now building: a seamless Puget Sound land-and-sea elevation model</h2>
+    <p class="section-note">In progress. This extends my bathymetry project into a continuous topographic-bathymetric DEM using the same open-source tools CIRES uses for NOAA's coastal elevation models.</p>
+    <div class="card">
+      <p><strong>The plan:</strong> fetch elevation and bathymetry sources with <strong>Fetchez</strong>, convert their vertical datums (tidal and land-survey heights) with <strong>Transformez</strong>, and blend them into one seamless DEM with <strong>Globato</strong>. Then validate it against NOAA tide stations and survey data, and use it to map coastal flood and sea-level-rise exposure for the buildings in my hazards app.</p>
+      <ul class="tags"><li>Fetchez</li><li>Transformez</li><li>Globato</li><li>Topo-bathy DEMs</li><li>Vertical datums</li><li>Coastal hazards</li></ul>
+    </div>
+  </section>
+  <section>
+    <h2>Hazards and resilience</h2>
+    <p class="section-note">Flood, earthquake and fault data for the Puget Sound region.</p>
     <div class="grid">
-      <article class="card">
-        <div class="stat">184 crossovers, 9 nT</div>
-        <div class="stat-label">Typical tie-line disagreement after QC</div>
-        <h3>Puget Sound Aeromagnetic Survey: QC, Gridding and Edge Detection</h3>
-        <p>I reprocessed the USGS 1973 Puget Sound aeromagnetic survey (6,723 readings on 74 flight lines) in Python. QC showed all 30 IGRF jumps were gaps between readings, not errors; a profile test removed 10 out-of-order points on one line; and 184 tie-line crossovers agreed within 9 nT typically, so no leveling correction was needed. I converted NAD27 to NAD83 with NOAA's shift grid (about 103 m), gridded at 400 m (a hidden-line test missed by 8 to 11 nT typically), reduced the grid to the pole, and traced edges with horizontal gradient and tilt angle. The strongest edges run east&ndash;west near Bremerton and line up with the mapped Seattle fault zone, averaging 0.44 and 0.85 km from its strands: an independent reproduction of published USGS results.</p>
-        <ul class="tags"><li>Python</li><li>pandas</li><li>pyproj</li><li>Verde</li><li>Harmonica</li><li>Geophysics QC</li><li>Gridding</li><li>Reduction to the pole</li></ul>
-        <div class="actions"><a href="https://shaerlimtiaco.github.io/wa-quakes-api/">See it on the live map</a><a href="https://github.com/shaerlimtiaco/puget-aeromag">Code and write-up</a></div>
-      </article>
-      <article class="card">
-        <div class="stat">10,787 = 10,787</div>
-        <div class="stat-label">Rows loaded vs. the USGS feed's own count</div>
-        <h3>Earthquakes Near South Sound Cities: dbt + BigQuery, Rebuilt on Databricks</h3>
-        <p>An ELT pipeline that loads the USGS earthquake feed into BigQuery and models it with dbt. Loads append, so history is kept; staging removes duplicates (21,571 raw rows to 10,787 unique earthquakes); 11 tests pass, including a spatial distance check. Metrics in the dbt semantic layer count distinct earthquakes, so one quake near several cities isn't counted twice: 5 earthquakes came within 10 miles of the 14 cities, not 37. I rebuilt the pipeline on Databricks with PySpark and Delta Lake (bronze, silver and gold, run as a Job, with a bronze load that is safe to rerun), and both platforms found the same 37 pairs and 5 earthquakes.</p>
-        <ul class="tags"><li>BigQuery</li><li>dbt</li><li>Semantic layer (MetricFlow)</li><li>Databricks</li><li>PySpark</li><li>Delta Lake</li><li>SQL</li><li>Data reconciliation</li></ul>
-        <div class="actions">
-          <a href="https://github.com/shaerlimtiaco/wa-hazards-dbt">Code and write-up</a>
-        </div>
-      </article>
-      <article class="card">
-        <div class="stat">351 of 360</div>
-        <div class="stat-label">Fish passage barriers placed on WSDOT mileposts</div>
-        <h3>Washington Highways by Milepost: Linear Referencing and QC</h3>
-        <p>I located salmon-blocking culverts on WSDOT's state route system in ArcGIS Pro, built QC rules that flagged 15 records and 7 milepost breaks for review, and overlaid 2023 traffic volumes: 75 barriers sit under roads carrying more than 100,000 vehicles a day. Includes an SOP and a rerunnable ArcPy pipeline.</p>
-        <ul class="tags"><li>ArcGIS Pro</li><li>ArcPy</li><li>Linear referencing</li><li>Dynamic segmentation</li><li>QA/QC</li></ul>
-        <div class="actions">
-          <a href="https://github.com/shaerlimtiaco/wa-highway-lrs">Code, SOP and write-up</a>
-        </div>
-      </article>
-      <article class="card">
-        <div class="stat">About 12%</div>
-        <div class="stat-label">Of the seafloor studied rests on 1930s surveys</div>
-        <h3>Puget Sound Bathymetry: Qualifying NOAA's National Bathymetric Source</h3>
-        <p>I mosaicked 14 NOAA BlueTopo tiles, verified every file against its published checksum, and traced each pixel back to the survey behind it. Survey age matters: 1930s surveys carry a median uncertainty of 9.5 m, versus 1.1 m for the 2000s.</p>
-        <ul class="tags"><li>Python</li><li>rasterio</li><li>NOAA BlueTopo</li><li>Vertical datums</li><li>Raster analysis</li></ul>
-        <div class="actions">
-          <a href="https://github.com/shaerlimtiaco/puget-sound-bathymetry">Code and write-up</a>
-        </div>
-      </article>
-      <article class="card">
-        <div class="stat">Daily</div>
-        <div class="stat-label">Updates itself every morning</div>
-        <h3>Puget Sound Hazards Web Map</h3>
-        <p>An interactive map of flood exposure, recent earthquakes and salmon-blocking culverts for 14 cities from Seattle to Tacoma. The earthquake layer is fed by my automated pipeline.</p>
-        <ul class="tags"><li>Leaflet</li><li>JavaScript</li><li>GeoJSON</li><li>GitHub Pages</li></ul>
-        <div class="actions">
-          <a href="https://shaerlimtiaco.github.io/puget-sound-web-map">Open the map</a>
-          <a href="https://github.com/shaerlimtiaco/puget-sound-web-map">Code</a>
-        </div>
-      </article>
-      <article class="card">
-        <div class="stat">817,000+</div>
-        <div class="stat-label">Buildings in a PostGIS database</div>
-        <h3>PostGIS Database &amp; Automated Earthquake Pipeline</h3>
-        <p>A spatial database of buildings, FEMA flood zones and city boundaries, queried with spatial SQL, plus a Python pipeline that loads live USGS earthquake data every day through GitHub Actions. Fife has the region's highest flood exposure at 41% of buildings.</p>
-        <ul class="tags"><li>PostgreSQL</li><li>PostGIS</li><li>SQL</li><li>Python ETL</li><li>GitHub Actions</li></ul>
-        <div class="actions">
-          <a href="https://github.com/shaerlimtiaco/postgis-pipeline">Code and write-up</a>
-        </div>
-      </article>
       <article class="card">
         <div class="stat">1,421</div>
         <div class="stat-label">Buildings at flood risk in Renton</div>
@@ -243,8 +174,39 @@
         <div class="actions">
           <a href="https://github.com/shaerlimtiaco/south-king-flood-risk">Code and write-up</a>
         </div>
+      </article><article class="card">
+        <div class="stat">817,000+</div>
+        <div class="stat-label">Buildings in a PostGIS database</div>
+        <h3>PostGIS Database &amp; Automated Earthquake Pipeline</h3>
+        <p>A spatial database of buildings, FEMA flood zones and city boundaries, queried with spatial SQL, plus a Python pipeline that loads live USGS earthquake data every day through GitHub Actions. Fife has the region's highest flood exposure at 41% of buildings.</p>
+        <ul class="tags"><li>PostgreSQL</li><li>PostGIS</li><li>SQL</li><li>Python ETL</li><li>GitHub Actions</li></ul>
+        <div class="actions">
+          <a href="https://github.com/shaerlimtiaco/postgis-pipeline">Code and write-up</a>
+        </div>
+      </article><article class="card">
+        <div class="stat">184 crossovers, 9 nT</div>
+        <div class="stat-label">Typical tie-line disagreement after QC</div>
+        <h3>Puget Sound Aeromagnetic Survey: QC, Gridding and Edge Detection</h3>
+        <p>I reprocessed the USGS 1973 Puget Sound aeromagnetic survey (6,723 readings on 74 flight lines) in Python. QC showed all 30 IGRF jumps were gaps between readings, not errors; a profile test removed 10 out-of-order points on one line; and 184 tie-line crossovers agreed within 9 nT typically, so no leveling correction was needed. I converted NAD27 to NAD83 with NOAA's shift grid (about 103 m), gridded at 400 m (a hidden-line test missed by 8 to 11 nT typically), reduced the grid to the pole, and traced edges with horizontal gradient and tilt angle. The strongest edges run east&ndash;west near Bremerton and line up with the mapped Seattle fault zone, averaging 0.44 and 0.85 km from its strands: an independent reproduction of published USGS results.</p>
+        <ul class="tags"><li>Python</li><li>pandas</li><li>pyproj</li><li>Verde</li><li>Harmonica</li><li>Geophysics QC</li><li>Gridding</li><li>Reduction to the pole</li></ul>
+        <div class="actions"><a href="https://shaerlimtiaco.github.io/wa-quakes-api/">See it on the live map</a><a href="https://github.com/shaerlimtiaco/puget-aeromag">Code and write-up</a></div>
       </article>
+    </div>
+  </section>
+  <section>
+    <h2>Environment and data quality</h2>
+    <p class="section-note">Habitat and mapping-quality work, with every result checked.</p>
+    <div class="grid">
       <article class="card">
+        <div class="stat">351 of 360</div>
+        <div class="stat-label">Fish passage barriers placed on WSDOT mileposts</div>
+        <h3>Washington Highways by Milepost: Linear Referencing and QC</h3>
+        <p>I located salmon-blocking culverts on WSDOT's state route system in ArcGIS Pro, built QC rules that flagged 15 records and 7 milepost breaks for review, and overlaid 2023 traffic volumes: 75 barriers sit under roads carrying more than 100,000 vehicles a day. Includes an SOP and a rerunnable ArcPy pipeline.</p>
+        <ul class="tags"><li>ArcGIS Pro</li><li>ArcPy</li><li>Linear referencing</li><li>Dynamic segmentation</li><li>QA/QC</li></ul>
+        <div class="actions">
+          <a href="https://github.com/shaerlimtiaco/wa-highway-lrs">Code, SOP and write-up</a>
+        </div>
+      </article><article class="card">
         <div class="stat">336,000+</div>
         <div class="stat-label">Buildings compared across two sources</div>
         <h3>OpenStreetMap Building Completeness</h3>
@@ -257,32 +219,17 @@
     </div>
   </section>
   <section>
-    <h2>Open-source contributions</h2>
-    <p class="section-note">Real fixes to GIS tools other people use, reviewed and merged by their maintainers.</p>
-    <div class="experience">
-      <div class="job">
-        <div class="job-head"><div><strong>Fetchez</strong><span>CIRES / University of Colorado &ndash; geospatial data fetching for the Continuous DEMs toolkit behind NOAA's coastal elevation models</span></div><span class="when">Dec 2026</span></div>
-        <ul>
-          <li>Three code pull requests merged (<a href="https://github.com/continuous-dems/fetchez/pull/611">#611</a>, <a href="https://github.com/continuous-dems/fetchez/pull/615">#615</a>, <a href="https://github.com/continuous-dems/fetchez/pull/616">#616</a>): audited how data modules report their footprints, then fixed 13 modules so each result keeps its geometry, plus a typo that crashed every successful run of one module.</li>
-          <li>Backed each fix with no-network regression tests that fail before the change and pass after; the maintainer added me to the project's authors list.</li>
-          <li>Follow-up <a href="https://github.com/continuous-dems/fetchez/pull/617">#617</a> adds a test that catches copy-pasted module class names, which found two of them.</li>
-        </ul>
-      </div>
-      <div class="job">
-        <div class="job-head"><div><strong>GratisGIS QGIS plugin</strong><span>End-to-end testing for the maintainer</span></div><span class="when">Dec 2026</span></div>
-        <ul>
-          <li>Tested six releases on QGIS 4 with network and plugin logs, covering search, publishing, offline clones, sync and edit conflicts.</li>
-          <li>Found a data-loss bug where sync offered the clone's hidden tables and planned to delete every feature, plus failed new-feature syncs and lost partial-sync progress. All were fixed and shipped in <a href="https://github.com/palavido-dev/gratis-gis-qgis/issues/2">v1.0.8</a>.</li>
-        </ul>
-      </div>
-      <div class="job">
-        <div class="job-head"><div><strong>More contributions</strong><span>GratisGIS, globato, a QGIS plugin and HOT</span></div><span class="when">Dec 2026</span></div>
-        <ul>
-          <li>Merged a <a href="https://github.com/palavido-dev/gratis-gis/pull/1887">GratisGIS help page</a> for uploading shapefiles, GeoJSON and GeoPackages, and <a href="https://github.com/sayem088/QGIS_Plugin_WPDB_Spatial_Engine/pull/4">sample-data docs</a> for a QGIS plugin.</li>
-          <li>Reported a globato Quickstart bug where a recipe pointing to a missing data bundle ran "successfully" with no output, and a NoData error that skewed a QGIS plugin's statistics (38.96% vs 20.15%).</li>
-          <li>Volunteer mapper for OpenStreetMap and the Humanitarian OpenStreetMap Team.</li>
-        </ul>
-      </div>
+    <h2>Other work</h2>
+    <p class="section-note">Projects outside my main focus that show range in transportation, data engineering and reporting.</p>
+    <div class="card">
+      <ul style="margin:0;padding-left:20px;line-height:1.7">
+        <li><a href="https://github.com/shaerlimtiaco/wa-ev-equity">EV Ownership and Environmental Health Disparities</a>: 303,453 EVs across 1,770 tracts; most burdened communities own EVs at one quarter the rate (<a href="https://arcg.is/y8vjH2">StoryMap</a>)</li>
+        <li><a href="https://github.com/shaerlimtiaco/wa-ev-equity-r">Who Drives Electric? Spatial Regression in R</a>: a spatial error model cut error clustering (Moran's I) from 0.45 to &minus;0.09</li>
+        <li><a href="https://github.com/shaerlimtiaco/wa-ev-charging-gaps">EV Fast-Charging Gaps on Washington's Highways</a>: network analysis of 2,282 corridor miles against NEVI standards</li>
+        <li><a href="https://github.com/shaerlimtiaco/wa-hazards-dbt">Earthquakes Near South Sound Cities</a>: dbt and BigQuery, rebuilt on Databricks; both platforms reconcile exactly</li>
+        <li><a href="https://github.com/shaerlimtiaco/data-center-site-screening">Washington Data Center Site Screening</a>: 3,298 areas scored on power, fiber and flood risk (<a href="https://public.tableau.com/app/profile/shae.limtiaco/viz/WashingtonDataCenterSiteScreening/Dashboard">Tableau</a>)</li>
+        <li><a href="https://shaerlimtiaco.github.io/puget-sound-web-map">Puget Sound Hazards Web Map</a>: my first Leaflet map, since grown into the Hazards Explorer</li>
+      </ul>
     </div>
   </section>
   <section>
