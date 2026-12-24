@@ -57,7 +57,7 @@
   <div class="wrap hero">
     <h1>Shae Limtiaco</h1>
     <p class="role">GIS Analyst &middot; GIS Developer &middot; Coastal, Environmental &amp; Hazards GIS &middot; QA/QC, Python and Open Source &middot; Federal Way, WA</p>
-    <p class="intro">I build and check GIS data and tools for coastal, environmental and hazards work, so the people who rely on them can trust the answer. I've done GIS on FEMA's flood mapping program, Google Maps and Apple Maps, and managed analytics projects at Amazon Web Services. Here I use Puget Sound public data to show how I work: I check data before I trust it, trace problems to their cause, and explain what the results mean. My live hazards app brings earthquakes, flood risk, state highways and salmon-blocking culverts into one tested database, API and map. I also contribute to open-source tools behind NOAA's coastal elevation models, with four merged code fixes to CIRES's Fetchez. An advanced diver, I'm happiest when the work touches the water.</p>
+    <p class="intro">I build and check GIS data and tools for coastal, environmental and hazards work, so the people who rely on them can trust the answer. I've done GIS on FEMA's flood mapping program, Google Maps and Apple Maps, and managed analytics projects at Amazon Web Services. Here I use Puget Sound public data to show how I work: I check data before I trust it, trace problems to their cause, and explain what the results mean. My live hazards app brings earthquakes, flood risk, state highways and salmon-blocking culverts into one tested database, API and map. I also contribute to open-source tools behind NOAA's coastal elevation models, with five merged code fixes to CIRES's Fetchez, now in its 0.14.1 release. An advanced diver, I'm happiest when the work touches the water.</p>
     <nav class="links">
       <a class="primary" href="https://github.com/shaerlimtiaco">GitHub</a>
       <a href="https://linkedin.com/in/slimtiaco">LinkedIn</a>
@@ -97,9 +97,9 @@
       <div class="job">
         <div class="job-head"><div><strong>Fetchez</strong><span>CIRES / University of Colorado &ndash; geospatial data fetching for the Continuous DEMs toolkit behind NOAA's coastal elevation models</span></div><span class="when">Dec 2026</span></div>
         <ul>
-          <li>Four code pull requests merged (<a href="https://github.com/continuous-dems/fetchez/pull/611">#611</a>, <a href="https://github.com/continuous-dems/fetchez/pull/615">#615</a>, <a href="https://github.com/continuous-dems/fetchez/pull/616">#616</a>, <a href="https://github.com/continuous-dems/fetchez/pull/617">#617</a>): audited how data modules report their footprints, then fixed 13 modules so each result keeps its geometry, fixed a typo that crashed every successful run of one module, and added a test that catches copy-pasted module class names.</li>
+          <li>Five code pull requests merged and shipped in the <a href="https://github.com/continuous-dems/fetchez/blob/main/CHANGELOG.md">0.14.1 release</a> (<a href="https://github.com/continuous-dems/fetchez/pull/611">#611</a>, <a href="https://github.com/continuous-dems/fetchez/pull/615">#615</a>, <a href="https://github.com/continuous-dems/fetchez/pull/616">#616</a>, <a href="https://github.com/continuous-dems/fetchez/pull/617">#617</a>, <a href="https://github.com/continuous-dems/fetchez/pull/618">#618</a>): audited how data modules report their footprints, then fixed 13 modules so each result keeps its geometry, fixed a typo that crashed every successful run of one module, added a test that catches copy-pasted module class names, and added a warning when a recipe points to a missing data bundle.</li>
           <li>Backed each fix with no-network regression tests that fail before the change and pass after; the maintainer added me to the project's authors list.</li>
-          <li>Found that the companion tool globato's Quickstart ran "successfully" with no output because a recipe pointed to a missing data bundle; the maintainer confirmed it, and I followed up with a Fetchez warning for missing bundles (<a href="https://github.com/continuous-dems/fetchez/pull/618">#618</a>) and a globato docs fix (<a href="https://github.com/continuous-dems/globato/pull/364">#364</a>).</li>
+          <li>Found that the companion tool globato's Quickstart ran "successfully" with no output because a recipe pointed to a missing data bundle. The maintainer confirmed it, and both of my follow-ups merged: the Fetchez warning (<a href="https://github.com/continuous-dems/fetchez/pull/618">#618</a>) and a globato docs fix (<a href="https://github.com/continuous-dems/globato/pull/364">#364</a>).</li>
         </ul>
       </div>
       <div class="job">
@@ -195,7 +195,7 @@
   </section>
   <section>
     <h2>Environment and data quality</h2>
-    <p class="section-note">Habitat and mapping-quality work, with every result checked.</p>
+    <p class="section-note">Habitat, mapping and data-quality work, with every result checked.</p>
     <div class="grid">
       <article class="card">
         <div class="stat">351 of 360</div>
@@ -214,6 +214,15 @@
         <ul class="tags"><li>Python</li><li>OpenStreetMap</li><li>QA/QC</li></ul>
         <div class="actions">
           <a href="https://github.com/shaerlimtiaco/osm-completeness">Code and write-up</a>
+        </div>
+      </article><article class="card">
+        <div class="stat">11 &rarr; 3</div>
+        <div class="stat-label">Error cells traced to the cells to fix</div>
+        <h3>Excel Model Auditor</h3>
+        <p>A Python command-line tool that scans spreadsheet models for silent errors: broken references, links to other files, hard-coded numbers in formulas, typed-over formulas and formulas that break their column's pattern. It traces error cells back to their root causes, so 11 errors in the sample became 3 fixes. Tested against a workbook with mistakes planted on purpose.</p>
+        <ul class="tags"><li>Python</li><li>openpyxl</li><li>pytest</li><li>GitHub Actions</li><li>QA/QC</li></ul>
+        <div class="actions">
+          <a href="https://github.com/shaerlimtiaco/excel-model-auditor">Code and write-up</a>
         </div>
       </article>
     </div>
