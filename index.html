@@ -56,8 +56,8 @@
 <header>
   <div class="wrap hero">
     <h1>Shae Limtiaco</h1>
-    <p class="role">GIS Analyst &middot; GIS Developer &middot; Coastal, Environmental &amp; Hazards GIS &middot; QA/QC, Python and Open Source &middot; Federal Way, WA</p>
-    <p class="intro">I build and check GIS data and tools for coastal, environmental and hazards work, so the people who rely on them can trust the answer. I've done GIS on FEMA's flood mapping program, Google Maps and Apple Maps, and managed analytics projects at Amazon Web Services. Here I use Puget Sound public data to show how I work: I check data before I trust it, trace problems to their cause, and explain what the results mean. My live hazards app brings earthquakes, flood risk, state highways and salmon-blocking culverts into one tested database, API and map. I also contribute to open-source tools behind NOAA's coastal elevation models, with six merged code fixes to CIRES's Fetchez, including restoring Washington DNR lidar downloads. An advanced diver, I'm happiest when the work touches the water.</p>
+    <p class="role">GIS Analyst &middot; GIS Developer &middot; Environmental, Transportation, Coastal &amp; Hazards GIS &middot; QA/QC, Python and Open Source &middot; Federal Way, WA</p>
+    <p class="intro">I build and check GIS data and tools for coastal, environmental and hazards work, so the people who rely on them can trust the answer. I've done GIS on FEMA's flood mapping program, Google Maps and Apple Maps, and managed analytics projects at Amazon Web Services. Here I use Puget Sound public data to show how I work: I check data before I trust it, trace problems to their cause, and explain what the results mean. My newest work is a connected series on Washington highways and the environment: vehicle emissions by highway segment, and where busy highways cross small coho salmon streams that tire-wear runoff threatens. My live hazards app brings earthquakes, flood risk, state highways and salmon-blocking culverts into one tested database, API and map. I also contribute to open-source tools behind NOAA's coastal elevation models, with six merged code fixes to CIRES's Fetchez, including restoring Washington DNR lidar downloads. An advanced diver, I'm happiest when the work touches the water.</p>
     <nav class="links">
       <a class="primary" href="https://github.com/shaerlimtiaco">GitHub</a>
       <a href="https://linkedin.com/in/slimtiaco">LinkedIn</a>
@@ -155,6 +155,41 @@
     </div>
   </section>
   <section>
+    <h2>Washington highways and the environment</h2>
+    <p class="section-note">One connected series: a tested highway milepost backbone, then what the traffic on it means for the air and for salmon streams.</p>
+    <div class="grid">
+      <article class="card">
+        <div class="stat">435</div>
+        <div class="stat-label">Highway crossings of coho salmon streams</div>
+        <h3>Tire Chemicals and Coho Salmon at Highway Crossings</h3>
+        <p>Tire-wear runoff (6PPD-quinone) kills coho salmon, worst where heavy traffic drains into small streams. I intersected 31 state highways with WDFW's coho streams, added traffic by milepost and drainage area from USGS NHDPlus, and ranked small documented coho streams by traffic. Ranking by traffic alone had put big rivers on top; size, slough and name checks between the two stream datasets caught mismatched matches before they reached the list. Wapato Creek under I-5 tops it at 216,000 vehicles a day. 21 automated tests.</p>
+        <ul class="tags"><li>Python</li><li>GeoPandas</li><li>WDFW SWIFD</li><li>USGS NLDI and NHDPlus</li><li>Linear referencing</li><li>Leaflet</li><li>pytest</li></ul>
+        <div class="actions">
+          <a href="https://shaerlimtiaco.github.io/wa-tire-runoff-coho/map.html">Interactive map</a>
+          <a href="https://github.com/shaerlimtiaco/wa-tire-runoff-coho">Code and write-up</a>
+        </div>
+      </article><article class="card">
+        <div class="stat">9% &rarr; 26%</div>
+        <div class="stat-label">Trucks' share of vehicle miles vs. CO2</div>
+        <h3>Washington Highway Vehicle Emissions</h3>
+        <p>I estimated vehicle miles and CO2 for 1,613 highway segments, splitting cars from single-unit and combination trucks with EPA and FHWA factors. I-5 produces 46% of the CO2 on 17% of the miles. I checked the totals against WSDOT's published figures, and compared EPA NO2 monitors with nearby traffic: the two monitors beside I-5 read highest, with the limits of a four-monitor check written up. 18 automated tests.</p>
+        <ul class="tags"><li>Python</li><li>pandas</li><li>EPA AirData</li><li>Emission factors</li><li>Spatial queries</li><li>pytest</li></ul>
+        <div class="actions">
+          <a href="https://github.com/shaerlimtiaco/wa-highway-emissions">Code and write-up</a>
+        </div>
+      </article><article class="card">
+        <div class="stat">351 of 360</div>
+        <div class="stat-label">Fish passage barriers placed on WSDOT mileposts</div>
+        <h3>Washington Highways by Milepost: Linear Referencing and QC</h3>
+        <p>The backbone of the series. I located salmon-blocking culverts on WSDOT's state route system in ArcGIS Pro, then extended it in Python: conversion to sign mileposts across 65 milepost equations (88% matched, with a data steward report explaining the rest), speed and traffic overlaid on 1,622 segments with gap and overlap QA, and change detection between the 2010 and current route networks. 14 automated tests.</p>
+        <ul class="tags"><li>ArcGIS Pro</li><li>ArcPy</li><li>Python</li><li>Linear referencing</li><li>Dynamic segmentation</li><li>QA/QC</li></ul>
+        <div class="actions">
+          <a href="https://github.com/shaerlimtiaco/wa-highway-lrs">Code, SOP and write-up</a>
+        </div>
+      </article>
+    </div>
+  </section>
+  <section>
     <h2>Now building: a seamless Puget Sound land-and-sea elevation model</h2>
     <p class="section-note">In progress. This extends my bathymetry project into a continuous topographic-bathymetric DEM using the same open-source tools CIRES uses for NOAA's coastal elevation models.</p>
     <div class="card">
@@ -170,15 +205,6 @@
     <p class="section-note">Flood, earthquake and fault data for the Puget Sound region.</p>
     <div class="grid">
       <article class="card">
-        <div class="stat">1,421</div>
-        <div class="stat-label">Buildings at flood risk in Renton</div>
-        <h3>South King County Flood Risk Analysis</h3>
-        <p>FEMA flood maps, Census boundaries and 118,000 building footprints across five cities. Kent has the most land in flood zones, and looking only at the 100-year zone misses about a third of Kent's risk behind the levees.</p>
-        <ul class="tags"><li>Python</li><li>GeoPandas</li><li>FEMA NFHL</li><li>Building footprints</li></ul>
-        <div class="actions">
-          <a href="https://github.com/shaerlimtiaco/south-king-flood-risk">Code and write-up</a>
-        </div>
-      </article><article class="card">
         <div class="stat">817,000+</div>
         <div class="stat-label">Buildings in a PostGIS database</div>
         <h3>PostGIS Database &amp; Automated Earthquake Pipeline</h3>
@@ -198,50 +224,15 @@
     </div>
   </section>
   <section>
-    <h2>Environment and data quality</h2>
-    <p class="section-note">Habitat, mapping and data-quality work, with every result checked.</p>
-    <div class="grid">
-      <article class="card">
-        <div class="stat">351 of 360</div>
-        <div class="stat-label">Fish passage barriers placed on WSDOT mileposts</div>
-        <h3>Washington Highways by Milepost: Linear Referencing and QC</h3>
-        <p>I located salmon-blocking culverts on WSDOT's state route system in ArcGIS Pro, built QC rules that flagged 15 records and 7 milepost breaks for review, and overlaid 2023 traffic volumes: 75 barriers sit under roads carrying more than 100,000 vehicles a day. Includes an SOP and a rerunnable ArcPy pipeline.</p>
-        <ul class="tags"><li>ArcGIS Pro</li><li>ArcPy</li><li>Linear referencing</li><li>Dynamic segmentation</li><li>QA/QC</li></ul>
-        <div class="actions">
-          <a href="https://github.com/shaerlimtiaco/wa-highway-lrs">Code, SOP and write-up</a>
-        </div>
-      </article><article class="card">
-        <div class="stat">336,000+</div>
-        <div class="stat-label">Buildings compared across two sources</div>
-        <h3>OpenStreetMap Building Completeness</h3>
-        <p>I compared OpenStreetMap buildings with Microsoft's footprints across Seattle, Tacoma and Federal Way. Instead of trusting the low scores, I checked them on the map and found port container terminals that one source had mistaken for buildings.</p>
-        <ul class="tags"><li>Python</li><li>OpenStreetMap</li><li>QA/QC</li></ul>
-        <div class="actions">
-          <a href="https://github.com/shaerlimtiaco/osm-completeness">Code and write-up</a>
-        </div>
-      </article><article class="card">
-        <div class="stat">11 &rarr; 3</div>
-        <div class="stat-label">Error cells traced to the cells to fix</div>
-        <h3>Excel Model Auditor</h3>
-        <p>A Python command-line tool that scans spreadsheet models for silent errors: broken references, links to other files, hard-coded numbers in formulas, typed-over formulas and formulas that break their column's pattern. It traces error cells back to their root causes, so 11 errors in the sample became 3 fixes. Tested against a workbook with mistakes planted on purpose.</p>
-        <ul class="tags"><li>Python</li><li>openpyxl</li><li>pytest</li><li>GitHub Actions</li><li>QA/QC</li></ul>
-        <div class="actions">
-          <a href="https://github.com/shaerlimtiaco/excel-model-auditor">Code and write-up</a>
-        </div>
-      </article>
-    </div>
-  </section>
-  <section>
     <h2>Other work</h2>
-    <p class="section-note">Projects outside my main focus that show range in transportation, data engineering and reporting.</p>
+    <p class="section-note">Projects that show range in transportation, data quality and data engineering.</p>
     <div class="card">
       <ul style="margin:0;padding-left:20px;line-height:1.7">
         <li><a href="https://github.com/shaerlimtiaco/wa-ev-equity">EV Ownership and Environmental Health Disparities</a>: 303,453 EVs across 1,770 tracts; most burdened communities own EVs at one quarter the rate (<a href="https://arcg.is/y8vjH2">StoryMap</a>)</li>
         <li><a href="https://github.com/shaerlimtiaco/wa-ev-equity-r">Who Drives Electric? Spatial Regression in R</a>: a spatial error model cut error clustering (Moran's I) from 0.45 to &minus;0.09</li>
         <li><a href="https://github.com/shaerlimtiaco/wa-ev-charging-gaps">EV Fast-Charging Gaps on Washington's Highways</a>: network analysis of 2,282 corridor miles against NEVI standards</li>
+        <li><a href="https://github.com/shaerlimtiaco/osm-completeness">OpenStreetMap Building Completeness</a>: 336,000+ buildings checked against Microsoft's footprints; low scores traced to port container terminals one source mistook for buildings</li>
         <li><a href="https://github.com/shaerlimtiaco/wa-hazards-dbt">Earthquakes Near South Sound Cities</a>: dbt and BigQuery, rebuilt on Databricks; both platforms reconcile exactly</li>
-        <li><a href="https://github.com/shaerlimtiaco/data-center-site-screening">Washington Data Center Site Screening</a>: 3,298 areas scored on power, fiber and flood risk (<a href="https://public.tableau.com/app/profile/shae.limtiaco/viz/WashingtonDataCenterSiteScreening/Dashboard">Tableau</a>)</li>
-        <li><a href="https://shaerlimtiaco.github.io/puget-sound-web-map">Puget Sound Hazards Web Map</a>: my first Leaflet map, since grown into the Hazards Explorer</li>
       </ul>
     </div>
   </section>
@@ -249,7 +240,7 @@
     <h2>What I work with</h2>
     <div class="skills">
       <div><h3>GIS</h3><p>ArcGIS Pro (since 2018), ArcGIS Enterprise and Portal (versioned editing, publishing and sharing layers), Esri Roads and Highways, Workflow Manager, ArcGIS Online, ArcGIS Dashboards, ArcGIS StoryMaps, QGIS, ArcPy, ModelBuilder, PostGIS, linear referencing and dynamic segmentation, network analysis, raster analysis, Google Earth, OpenStreetMap</p></div>
-      <div><h3>Data and code</h3><p>Python (GeoPandas, pandas, Shapely, NetworkX, rasterio), R (sf, tidyverse, spdep, spatialreg), spatial regression and spatial autocorrelation (Moran's I), geophysical data processing (Verde, Harmonica, pyproj), SQL, PostgreSQL, ArcGIS REST services, Census API, Google BigQuery, dbt (models, tests, semantic layer), Databricks (PySpark, Delta Lake), JavaScript (Leaflet, ArcGIS Maps SDK for JavaScript), FastAPI, REST APIs and GeoJSON, Docker, pytest, Git and GitHub Actions, deployment on Render, Neon and GitHub Pages</p></div>
+      <div><h3>Data and code</h3><p>Python (GeoPandas, pandas, Shapely, NetworkX, rasterio), R (sf, tidyverse, spdep, spatialreg), spatial regression and spatial autocorrelation (Moran's I), geophysical data processing (Verde, Harmonica, pyproj), SQL, PostgreSQL, ArcGIS REST services, USGS NLDI and NHDPlus, EPA AirData, Census API, Google BigQuery, dbt (models, tests, semantic layer), Databricks (PySpark, Delta Lake), JavaScript (Leaflet, ArcGIS Maps SDK for JavaScript), FastAPI, REST APIs and GeoJSON, Docker, pytest, Git and GitHub Actions, deployment on Render, Neon and GitHub Pages</p></div>
       <div><h3>Reporting</h3><p>Tableau, Amazon QuickSight, Google Sheets, Google Slides, web maps and executive summaries</p></div>
     </div>
   </section>
