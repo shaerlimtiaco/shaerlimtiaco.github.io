@@ -92,6 +92,47 @@
     </div>
   </section>
   <section>
+    <h2>Serving map data: GeoServer, stormwater and cloud-native catalogs</h2>
+    <p class="section-note">One connected series: clean a city's stormwater data, publish land cover in cloud-native formats, then serve both through my own map server.</p>
+    <div class="featured">
+      <article class="feature">
+        <img src="https://raw.githubusercontent.com/shaerlimtiaco/geoserver-puget-sound/main/images/map.png" alt="Leaflet web map of West Seattle stormwater pipes over 2025 impervious surface, served by GeoServer">
+        <div class="body">
+          <div class="stat">WMS + WFS</div>
+          <div class="stat-label">Seattle's stormwater pipes and Puget Sound impervious surface, served live by my own GeoServer</div>
+          <h3>GeoServer Puget Sound</h3>
+          <p>I installed and secured GeoServer 3, then published two of my datasets as standard OGC web services: 3,409 Seattle Public Utilities stormwater pipes through WMS and WFS, and the 2025 impervious surface raster for the Puget Sound watershed through WMS. I wrote an SLD style in the official NLCD colors, set the layer's default style through GeoServer's REST API, and built a Leaflet web map that reads both services. Click a pipe and its attributes appear, including its last camera inspection; many mainlines show "None on record."</p>
+          <p>Getting there meant real troubleshooting: declaring EPSG:5070 for an Albers raster with no EPSG code, recovering a locked admin account from GeoServer's user file, hosting Leaflet inside GeoServer to satisfy its Content Security Policy, and tracing blank map images to a Java 25 incompatibility (WFS data kept working, so the problem was image rendering), fixed by moving to Java 21.</p>
+          <ul class="tags"><li>GeoServer</li><li>WMS</li><li>WFS</li><li>SLD</li><li>REST API</li><li>Leaflet</li><li>GeoPackage</li><li>Cloud-Optimized GeoTIFF</li></ul>
+          <div class="actions">
+            <a href="https://github.com/shaerlimtiaco/geoserver-puget-sound">Code and write-up</a>
+          </div>
+        </div>
+      </article>
+    </div>
+    <div class="grid">
+      <article class="card">
+        <div class="stat">31%</div>
+        <div class="stat-label">Of mainlines never camera-inspected</div>
+        <h3>Seattle Stormwater Asset Geodatabase and QA/QC</h3>
+        <p>I built an asset geodatabase for four Seattle Public Utilities drainage basins: 3,409 pipes and 3,448 structures in a documented GeoPackage schema with coded domains and a generated data dictionary. Twenty automated QA/QC checks look for broken connectivity, flow loops, uphill slopes, impossible depths and sewer-to-storm cross-connections, each with a severity level and a review log. Reviewing the flags cut 61 apparent errors to 33 real ones, including a bug in my own checker. 36 automated tests.</p>
+        <ul class="tags"><li>GeoPackage</li><li>Python</li><li>Data modeling</li><li>QA/QC</li><li>pytest</li></ul>
+        <div class="actions">
+          <a href="https://github.com/shaerlimtiaco/seattle-stormwater-qaqc">Code and write-up</a>
+        </div>
+      </article><article class="card">
+        <div class="stat">2.8% &rarr; 4.1%</div>
+        <div class="stat-label">Average impervious cover across the Puget Sound watershed, 1985 to 2025</div>
+        <h3>Puget Sound Portolan Catalog</h3>
+        <p>A public, cloud-native catalog of USGS Annual NLCD impervious surface for 1985 and 2025, clipped to the Puget Sound watershed (HUC 1711) and published as Cloud-Optimized GeoTIFFs in a Portolan (STAC 1.1) catalog that passes the validator with 0 errors. When a fifth of the watershed came back empty, I tested my guesses one by one: part was my download box, and the rest, 19.1%, is in Canada, where U.S. data stops. Spot checks matched places I know, from downtown Seattle (80%) to Ross Lake (0%). I reported three Portolan bugs along the way.</p>
+        <ul class="tags"><li>STAC</li><li>Cloud-Optimized GeoTIFF</li><li>rasterio</li><li>USGS NLCD</li><li>Metadata</li></ul>
+        <div class="actions">
+          <a href="https://github.com/shaerlimtiaco/puget-sound-portolan">Code and catalog</a>
+        </div>
+      </article>
+    </div>
+  </section>
+  <section>
     <h2>Open-source contributions</h2>
     <p class="section-note">Real fixes to GIS tools other people use, reviewed and merged by their maintainers.</p>
     <div class="experience">
@@ -249,7 +290,7 @@
   <section>
     <h2>What I work with</h2>
     <div class="skills">
-      <div><h3>GIS</h3><p>ArcGIS Pro (since 2018), ArcGIS Enterprise and Portal (versioned editing, publishing and sharing layers), Esri Roads and Highways, Workflow Manager, ArcGIS Online, ArcGIS Dashboards, ArcGIS StoryMaps, QGIS, ArcPy, ModelBuilder, PostGIS, linear referencing and dynamic segmentation, network analysis, raster analysis, Google Earth, OpenStreetMap</p></div>
+      <div><h3>GIS</h3><p>ArcGIS Pro (since 2018), ArcGIS Enterprise and Portal (versioned editing, publishing and sharing layers), Esri Roads and Highways, Workflow Manager, ArcGIS Online, ArcGIS Dashboards, ArcGIS StoryMaps, QGIS, ArcPy, ModelBuilder, PostGIS, linear referencing and dynamic segmentation, network analysis, raster analysis, Google Earth, OpenStreetMap, GeoServer (WMS, WFS, SLD styling, REST API)</p></div>
       <div><h3>Data and code</h3><p>Python (GeoPandas, pandas, Shapely, NetworkX, rasterio), R (sf, tidyverse, spdep, spatialreg), spatial regression and spatial autocorrelation (Moran's I), geophysical data processing (Verde, Harmonica, pyproj), SQL, PostgreSQL, ArcGIS REST services, USGS NLDI and NHDPlus, EPA AirData, Census API, Google BigQuery, dbt (models, tests, semantic layer), Databricks (PySpark, Delta Lake), xarray, dask and Zarr, Cloud-Optimized GeoTIFFs and STAC (rio-cogeo, pystac), DEM hydro-conditioning, Rust, JavaScript (Leaflet, ArcGIS Maps SDK for JavaScript), FastAPI, REST APIs and GeoJSON, Docker, pytest, Git and GitHub Actions, deployment on Render, Neon and GitHub Pages</p></div>
       <div><h3>Reporting</h3><p>Power BI (DAX, data modeling), Tableau, Amazon QuickSight, Google Sheets, Google Slides, web maps and executive summaries</p></div>
     </div>
